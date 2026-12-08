@@ -15,7 +15,7 @@ zero network requests beyond the page itself):
 - **Collection gallery** — the first 10 geodes, each flippable
 - **Rarity tiers** — Common Quartz, Rare Emerald/Amethyst, Epic Gold/Magma
   Core, Legendary Void/Plasma Crystal
-- **Launch structure** — supply 7,777, reserve 277; Stage 1 Bitcoin OG free
+- **Launch structure** — supply 7,777 (all for minting, no reserve); Stage 1 Bitcoin OG free
   mint (2,000, max 1–2/wallet, bc1q/bc1p, on-chain history only, NO minimum
   BTC balance); Stage 2 WL FCFS (2,500 + rollover, max 2/wallet, Like &
   Retweet campaign); Stage 3 Public (3,000 + all rollover, 5,000 sats,
