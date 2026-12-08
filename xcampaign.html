@@ -106,13 +106,12 @@
         </div>
         <div class="step"><div class="n">02</div><h3>Drop your address</h3>
           <p>Paste your Bitcoin address (bc1q / bc1p) right here. One address = one whitelist spot.</p>
-          <form id="xc-addr-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/formResponse" method="POST" target="xc-hidden-frame">
+          <form id="xc-addr-form" action="#" method="get">
             <div class="xc-addr-row">
-              <input type="text" name="entry.1572644270" id="xc-address" placeholder="bc1q... / bc1p..." autocomplete="off" spellcheck="false" maxlength="64">
+              <input type="text" name="address" id="xc-address" placeholder="bc1q... / bc1p..." autocomplete="off" spellcheck="false" maxlength="64">
               <button class="btn small" type="submit" id="xc-submit-addr">Submit address</button>
             </div>
           </form>
-          <iframe name="xc-hidden-frame" id="xc-hidden-frame" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;border:0" title="hidden"></iframe>
           <p class="xc-note" id="xc-drop-note">Like + Repost to unlock this form.</p></div>
       </div>
 
@@ -144,6 +143,7 @@
 var XC = {
   postUrl: "https://x.com/THALVORIX/status/2130296297492218019",
   gistApiUrl: "https://gist.githubusercontent.com/tuanss8/ff52958e83c0da238b31084e747568ec/raw/xc-count.json",
+  intakeUrl: "https://script.google.com/macros/s/AKfycbwQ4i5crSnS_nPVlZ6xeii1IzM-raz2XTchUXNgukb4z-92Qdq7Sf9iVsAB2LnP-Tu4YA/exec",
   cap: 1500
 };
 
@@ -160,8 +160,10 @@ var repostBtn = document.getElementById("xc-repost");
 var quoteBtn = document.getElementById("xc-quote");
 
 /* Flow: Like + Repost unlock the address form. The address is pasted
-   directly on this page and posted straight to the Google Form
-   (hidden iframe target, so the page never leaves thalvorix.xyz).
+   directly on this page and sent to the Apps Script intake, which
+   validates it and writes it straight to the Sheet — and only then
+   does the page show the green checkmark. The old Google Form direct
+   POST silently dropped submissions, so it is no longer used.
    Progress is kept in localStorage.
    Like/Repost/Quote checkmarks record clicks, not verified actions on X. */
 var BECH32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
@@ -273,27 +275,53 @@ function refreshCount() {
     .catch(function () { return null; });
 }
 
-/* Address form: validate bc1q/bc1p format, then post straight to the
-   Google Form in a hidden iframe — the page stays on thalvorix.xyz.
-   The 2-minute sync picks the response up, validates it again, and
-   updates the live counter + whitelist. */
+/* Address form: validate bc1q/bc1p format, then send it to the Apps
+   Script intake (GET ?address=... — the script answers POST with a 302
+   redirect that drops the body, so GET is the reliable path). The
+   script validates again, dedupes, and writes to the Sheet, returning
+   JSON. The green checkmark appears ONLY when the script confirms the
+   address was recorded — never before. On failure the button is
+   re-enabled so the user can retry. The 1-minute sync picks the Sheet
+   row up and updates the live counter + whitelist. */
 addrForm.addEventListener("submit", function (e) {
-  if (dropped) { e.preventDefault(); return; }
+  e.preventDefault();
+  if (dropped) { return; }
   var addr = (addrInput.value || "").trim().toLowerCase();
   if (!RE_ADDR.test(addr)) {
-    e.preventDefault();
     if (dropNote) dropNote.textContent = "Please enter a valid Bitcoin address (bc1q... 42 chars or bc1p... 62 chars).";
     addrInput.focus();
     return;
   }
   addrInput.value = addr;
-  dropped = true;
-  try { localStorage.setItem("xc-dropped", "1"); } catch (err) {}
-  addrSubmit.classList.add("done");
-  addrSubmit.textContent = "✓ Address submitted";
-  addrInput.disabled = true;
   addrSubmit.disabled = true;
-  if (dropNote) dropNote.textContent = "✓ Address submitted — the counter updates within a few minutes.";
+  addrSubmit.textContent = "Submitting…";
+  if (dropNote) dropNote.textContent = "Submitting your address…";
+  fetch(XC.intakeUrl + "?address=" + encodeURIComponent(addr), { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (data && data.ok) {
+        dropped = true;
+        try { localStorage.setItem("xc-dropped", "1"); } catch (err) {}
+        addrSubmit.classList.add("done");
+        addrSubmit.textContent = "✓ Address submitted";
+        addrInput.disabled = true;
+        addrSubmit.disabled = true;
+        if (dropNote) dropNote.textContent = data.duplicate
+          ? "✓ Address already submitted — the counter updates within a few minutes."
+          : "✓ Address submitted — the counter updates within a few minutes.";
+      } else {
+        addrSubmit.disabled = false;
+        addrSubmit.textContent = "Submit address";
+        if (dropNote) dropNote.textContent = "Could not save your address — please try again.";
+        addrInput.focus();
+      }
+    })
+    .catch(function () {
+      addrSubmit.disabled = false;
+      addrSubmit.textContent = "Submit address";
+      if (dropNote) dropNote.textContent = "Could not reach the server — please try again.";
+      addrInput.focus();
+    });
 });
 
 setupButtons();
