@@ -3,7 +3,7 @@
    mint — total = number of requirements met, max 4 (one per requirement, 4
    requirements total). Bitcoin OG (free): verified bc1q (>= 5 mainnet txs before
    snapshot) or bc1p (Ordinals/Runes/BRC-20/RGB activity). NO minimum BTC balance.
-   RGB holder + unsen holder also earn a free mint. X Campaign: Liked +
+   RGBStone holder + Unseen holder also earn a free mint. X Campaign: Liked +
    Retweeted the official X campaign post + submitted a valid bc1q/bc1p address.
    Public has no free allocation (mints from leftover free supply at mint time;
    price set there, not shown here). Whitelist lives in whitelist.json, filled
@@ -72,12 +72,12 @@ function wlRenderBreak(addr, isBc1q, liveOG) {
         ? 'bc1p needs Ordinals / Runes / BRC-20 / RGB activity — tx count alone does not qualify; verified at snapshot'
         : 'Not on the Bitcoin OG list');
   const rows = [
-    { key: 'rgb', name: 'RGB holder',
-      detail: 'Holds RGB assets',
-      miss: 'Not on the RGB holder list' },
-    { key: 'unsen', name: 'unsen holder',
-      detail: 'Holds unsen',
-      miss: 'Not on the unsen holder list' },
+    { key: 'rgb', name: 'RGBStone holder',
+      detail: 'Holds RGBStone',
+      miss: 'Not on the RGBStone holder list' },
+    { key: 'unsen', name: 'Unseen holder',
+      detail: 'Holds Unseen',
+      miss: 'Not on the Unseen holder list' },
     { key: 'stage1', name: 'Bitcoin OG',
       detail: ogDetail,
       miss: ogMiss,
