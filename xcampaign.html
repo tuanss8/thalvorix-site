@@ -104,14 +104,11 @@
         </div>
         <div class="step"><div class="n">02</div><h3>Drop your address</h3>
           <p>Paste your Bitcoin address (bc1q / bc1p) right here. One address = one whitelist spot.</p>
-          <form id="xc-addr-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/formResponse" method="POST" target="xc-hidden-frame">
-            <div class="xc-addr-row">
-              <input type="text" name="entry.1572644270" id="xc-address" placeholder="bc1q... / bc1p..." autocomplete="off" spellcheck="false" maxlength="64">
-              <button class="btn small" type="submit" id="xc-submit-addr">Submit address</button>
-            </div>
-          </form>
-          <iframe name="xc-hidden-frame" id="xc-hidden-frame" style="display:none" title="hidden"></iframe>
-          <p class="xc-note" id="xc-drop-note">Like + Repost to unlock this form.</p></div>
+          <div id="xc-form-wrap" style="display:none">
+            <iframe id="xc-embed-form" src="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform?embedded=true" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="X Campaign address form">Loading…</iframe>
+          </div>
+          <p class="xc-note" id="xc-drop-note">Like + Repost to unlock this form.</p>
+          <p class="xc-note" id="xc-drop-done" style="display:none">✓ Address submitted. It appears in the whitelist within a few minutes — check the Whitelist Checker.</p></div>
       </div>
 
       <!-- Closed state -->
@@ -135,7 +132,10 @@
 <script src="backgrounds/thalvorix-bg.js" data-scene="x_campaign"></script>
 <script>
 /* X Campaign config.
-   Submissions go through the Google Form (opens directly, reliable, no sign-in).
+   Submissions go through the embedded Google Form (on this page,
+   reliable, no sign-in). Direct POSTs to formResponse proved
+   unreliable (a valid submission was silently dropped), so the
+   official embedded form is the submission path.
    The live counter is a public GitHub Gist, refreshed by a sync job
    that counts unique valid addresses from the Form (cap 1,500). */
 var XC = {
@@ -147,28 +147,25 @@ var XC = {
 var countEl = document.getElementById("xc-count");
 var barEl = document.getElementById("xc-bar");
 var statusEl = document.getElementById("xc-status");
-var addrForm = document.getElementById("xc-addr-form");
-var addrInput = document.getElementById("xc-address");
-var addrSubmit = document.getElementById("xc-submit-addr");
+var formWrap = document.getElementById("xc-form-wrap");
 var dropNote = document.getElementById("xc-drop-note");
+var dropDone = document.getElementById("xc-drop-done");
 var closedBox = document.getElementById("xc-closed-box");
 var likeBtn = document.getElementById("xc-like");
 var repostBtn = document.getElementById("xc-repost");
 var quoteBtn = document.getElementById("xc-quote");
 
-/* Flow: Like + Repost unlock the address form. The address is pasted
-   directly on this page and posted straight to the Google Form
-   (hidden iframe target, so the page never leaves thalvorix.xyz).
-   Progress is kept in localStorage.
+/* Flow: Like + Repost unlock the embedded Google Form below.
+   The address is pasted right here on this page (the Form is embedded,
+   the page never leaves thalvorix.xyz) and submitted through Google's
+   own form — the reliable path. The 2-minute sync picks the response
+   up, validates it, and updates the live counter + whitelist.
    Like/Repost/Quote checkmarks record clicks, not verified actions on X. */
-var BECH32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
-var RE_ADDR = new RegExp("^(bc1q[" + BECH32 + "]{38}|bc1p[" + BECH32 + "]{58})$");
-var liked = false, reposted = false, quoted = false, dropped = false, isClosed = false;
+var liked = false, reposted = false, quoted = false, isClosed = false;
 try {
   liked = localStorage.getItem("xc-liked") === "1";
   reposted = localStorage.getItem("xc-reposted") === "1";
   quoted = localStorage.getItem("xc-quoted") === "1";
-  dropped = localStorage.getItem("xc-dropped") === "1";
 } catch (e) {}
 
 function updateActionBtns() {
@@ -186,17 +183,10 @@ function updateActionBtns() {
 
 function updateDropBtn() {
   var unlocked = liked && reposted && !isClosed;
-  addrInput.disabled = !unlocked;
-  addrSubmit.disabled = !unlocked;
+  formWrap.style.display = unlocked ? "block" : "none";
   if (unlocked) {
-    if (dropped) {
-      addrSubmit.classList.add("done");
-      addrSubmit.textContent = "✓ Address submitted";
-      addrInput.disabled = true;
-      if (dropNote) dropNote.textContent = "✓ Address submitted.";
-    } else {
-      if (dropNote) dropNote.textContent = "✓ Ready — paste your address and submit.";
-    }
+    if (dropNote) dropNote.textContent = "✓ Ready — paste your address in the form below and submit.";
+    if (dropDone) dropDone.style.display = "none";
   } else {
     if (dropNote) dropNote.textContent = isClosed ? "Campaign is closed." : "Like + Repost to unlock this form.";
   }
@@ -269,29 +259,6 @@ function refreshCount() {
     })
     .catch(function () { return null; });
 }
-
-/* Address form: validate bc1q/bc1p format, then post straight to the
-   Google Form in a hidden iframe — the page stays on thalvorix.xyz.
-   The 2-minute sync picks the response up, validates it again, and
-   updates the live counter. */
-addrForm.addEventListener("submit", function (e) {
-  if (dropped) { e.preventDefault(); return; }
-  var addr = (addrInput.value || "").trim().toLowerCase();
-  if (!RE_ADDR.test(addr)) {
-    e.preventDefault();
-    if (dropNote) dropNote.textContent = "Please enter a valid Bitcoin address (bc1q... 42 chars or bc1p... 62 chars).";
-    addrInput.focus();
-    return;
-  }
-  addrInput.value = addr;
-  dropped = true;
-  try { localStorage.setItem("xc-dropped", "1"); } catch (err) {}
-  addrSubmit.classList.add("done");
-  addrSubmit.textContent = "✓ Address submitted";
-  addrInput.disabled = true;
-  addrSubmit.disabled = true;
-  if (dropNote) dropNote.textContent = "✓ Address submitted — the counter updates within a few minutes.";
-});
 
 setupButtons();
 updateActionBtns();
