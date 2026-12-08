@@ -103,7 +103,8 @@
     [imgA, imgB].forEach(im => {
       im.alt = "";
       im.decoding = "async";
-      im.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;filter:brightness(0.86) contrast(1.06);";
+      im.fetchPriority = "high";
+      im.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .3s ease;filter:brightness(0.86) contrast(1.06);";
     });
     imgWrap.appendChild(imgA);
     imgWrap.appendChild(imgB);
@@ -191,17 +192,12 @@
       if (!SCENE_CONFIG[key]) return;
       currentKey = key;
       const src = resolveSrc(key);
+      // Show instantly: swap right away so the image paints progressively
+      // as it downloads instead of waiting for full load + a slow fade.
       standbyImg.src = src;
-      standbyImg.onload = () => {
-        standbyImg.style.opacity = "1";
-        activeImg.style.opacity = "0";
-        const tmp = activeImg; activeImg = standbyImg; standbyImg = tmp;
-      };
-      if (standbyImg.complete && standbyImg.naturalWidth) {
-        standbyImg.style.opacity = "1";
-        activeImg.style.opacity = "0";
-        const tmp = activeImg; activeImg = standbyImg; standbyImg = tmp;
-      }
+      standbyImg.style.opacity = "1";
+      activeImg.style.opacity = "0";
+      const tmp = activeImg; activeImg = standbyImg; standbyImg = tmp;
       seedScene(key);
     }
 
