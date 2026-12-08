@@ -50,7 +50,14 @@
   .xc-closed-box p{color:#9aa3b2}
   .step .btn{margin-top:12px}
   .xc-soon{opacity:.55;pointer-events:none}
-  .xc-actions .btn.done,#xc-drop.done{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
+  .xc-actions .btn.done{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
+  .xc-addr-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .xc-addr-row input{flex:1;min-width:200px;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:14px;font-family:inherit;outline:none}
+  .xc-addr-row input:focus{border-color:#f5c542}
+  .xc-addr-row input:disabled{opacity:.5}
+  .xc-addr-row .btn{margin-top:0}
+  .xc-addr-row .btn:disabled{opacity:.5;cursor:not-allowed}
+  #xc-submit-addr.done{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
 </style>
 </head>
 <body>
@@ -96,9 +103,15 @@
           </div>
         </div>
         <div class="step"><div class="n">02</div><h3>Drop your address</h3>
-          <p>Paste your Bitcoin address (bc1q / bc1p). One address = one whitelist spot.</p>
-          <a class="btn small xc-soon" id="xc-drop" href="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform" target="_blank" rel="noopener">Drop your address</a>
-          <p class="xc-note" id="xc-drop-note">Like + Repost to unlock this button.</p></div>
+          <p>Paste your Bitcoin address (bc1q / bc1p) right here. One address = one whitelist spot.</p>
+          <form id="xc-addr-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/formResponse" method="POST" target="xc-hidden-frame">
+            <div class="xc-addr-row">
+              <input type="text" name="entry.1572644270" id="xc-address" placeholder="bc1q... / bc1p..." autocomplete="off" spellcheck="false" maxlength="64">
+              <button class="btn small" type="submit" id="xc-submit-addr">Submit address</button>
+            </div>
+          </form>
+          <iframe name="xc-hidden-frame" id="xc-hidden-frame" style="display:none" title="hidden"></iframe>
+          <p class="xc-note" id="xc-drop-note">Like + Repost to unlock this form.</p></div>
       </div>
 
       <!-- Closed state -->
@@ -131,20 +144,25 @@ var XC = {
   cap: 1500
 };
 
-var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform";
-
 var countEl = document.getElementById("xc-count");
 var barEl = document.getElementById("xc-bar");
 var statusEl = document.getElementById("xc-status");
-var dropBtn = document.getElementById("xc-drop");
+var addrForm = document.getElementById("xc-addr-form");
+var addrInput = document.getElementById("xc-address");
+var addrSubmit = document.getElementById("xc-submit-addr");
 var dropNote = document.getElementById("xc-drop-note");
 var closedBox = document.getElementById("xc-closed-box");
 var likeBtn = document.getElementById("xc-like");
 var repostBtn = document.getElementById("xc-repost");
 var quoteBtn = document.getElementById("xc-quote");
 
-/* Flow: Like + Repost unlock Drop your address. Progress is kept in localStorage.
+/* Flow: Like + Repost unlock the address form. The address is pasted
+   directly on this page and posted straight to the Google Form
+   (hidden iframe target, so the page never leaves thalvorix.xyz).
+   Progress is kept in localStorage.
    Like/Repost/Quote checkmarks record clicks, not verified actions on X. */
+var BECH32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+var RE_ADDR = new RegExp("^(bc1q[" + BECH32 + "]{38}|bc1p[" + BECH32 + "]{58})$");
 var liked = false, reposted = false, quoted = false, dropped = false, isClosed = false;
 try {
   liked = localStorage.getItem("xc-liked") === "1";
@@ -168,19 +186,19 @@ function updateActionBtns() {
 
 function updateDropBtn() {
   var unlocked = liked && reposted && !isClosed;
+  addrInput.disabled = !unlocked;
+  addrSubmit.disabled = !unlocked;
   if (unlocked) {
-    dropBtn.classList.remove("xc-soon");
-    dropBtn.href = FORM_URL;
     if (dropped) {
-      markDone(dropBtn, "Address submitted");
+      addrSubmit.classList.add("done");
+      addrSubmit.textContent = "✓ Address submitted";
+      addrInput.disabled = true;
       if (dropNote) dropNote.textContent = "✓ Address submitted.";
     } else {
-      if (dropNote) dropNote.textContent = "✓ Ready — click to fill the form.";
+      if (dropNote) dropNote.textContent = "✓ Ready — paste your address and submit.";
     }
   } else {
-    dropBtn.classList.add("xc-soon");
-    dropBtn.removeAttribute("href");
-    if (dropNote) dropNote.textContent = isClosed ? "Campaign is closed." : "Like + Repost to unlock this button.";
+    if (dropNote) dropNote.textContent = isClosed ? "Campaign is closed." : "Like + Repost to unlock this form.";
   }
 }
 
@@ -249,17 +267,27 @@ function refreshCount() {
     .catch(function () { return null; });
 }
 
-/* Drop address: mark done (green + checkmark, like Like/Repost) when clicked.
-   The form opens in a new tab on Google Forms, so the site cannot truly
-   detect the submission — the click is the same page-side signal as
-   Like/Repost. State is kept in localStorage so a refresh keeps it. */
-dropBtn.addEventListener("click", function () {
-  if (!dropped && dropBtn.href) {
-    dropped = true;
-    try { localStorage.setItem("xc-dropped", "1"); } catch (e) {}
-    markDone(dropBtn, "Address submitted");
-    if (dropNote) dropNote.textContent = "✓ Address submitted.";
+/* Address form: validate bc1q/bc1p format, then post straight to the
+   Google Form in a hidden iframe — the page stays on thalvorix.xyz.
+   The 2-minute sync picks the response up, validates it again, and
+   updates the live counter. */
+addrForm.addEventListener("submit", function (e) {
+  if (dropped) { e.preventDefault(); return; }
+  var addr = (addrInput.value || "").trim().toLowerCase();
+  if (!RE_ADDR.test(addr)) {
+    e.preventDefault();
+    if (dropNote) dropNote.textContent = "Please enter a valid Bitcoin address (bc1q... 42 chars or bc1p... 62 chars).";
+    addrInput.focus();
+    return;
   }
+  addrInput.value = addr;
+  dropped = true;
+  try { localStorage.setItem("xc-dropped", "1"); } catch (err) {}
+  addrSubmit.classList.add("done");
+  addrSubmit.textContent = "✓ Address submitted";
+  addrInput.disabled = true;
+  addrSubmit.disabled = true;
+  if (dropNote) dropNote.textContent = "✓ Address submitted — the counter updates within a few minutes.";
 });
 
 setupButtons();
