@@ -464,7 +464,7 @@
         </div>
         <div class="wl-result" id="wlResult" aria-live="polite"></div>
         <div class="wl-break" id="wlBreak" aria-live="polite"></div>
-        <p class="wl-note"><b>Free mint eligible:</b> RGB holders, unsen holders, and Bitcoin OG — verified bc1q address with &ge; 5 mainnet txs before the snapshot, or bc1p address with Ordinals / Runes / BRC-20 / RGB activity. <b>No minimum BTC balance</b> — zero-balance OG wallets stay eligible. <b>X Campaign:</b> Liked + Retweeted the official X campaign post and submitted a valid bc1q or bc1p address. Each requirement met earns <b>1 free mint</b>. The whitelist is filled from the snapshot — if your address is not on the list yet, check back after the snapshot.</p>
+        <p class="wl-note"><b>Free mint eligible:</b> RGB holders, unsen holders, and Bitcoin OG — verified bc1q address, or bc1p address with Ordinals / Runes / BRC-20 / RGB activity. <b>X Campaign:</b> Liked + Retweeted the official X campaign post and submitted a valid bc1q or bc1p address. Each requirement met earns <b>1 free mint</b>. The whitelist is filled from the snapshot — if your address is not on the list yet, check back after the snapshot.</p>
       </div>
     </div>
   </section>
@@ -482,7 +482,7 @@
           <span class="pill">OG</span>
           <h3>OG — Free</h3>
           <div class="price">Free</div>
-          <p>2,000 stones for the OG list. No minimum BTC balance — any active wallet can join.</p>
+          <p>2,000 stones for the OG list. Any active wallet can join.</p>
           <ul><li>Snapshot by activity</li></ul>
         </div>
         <div class="stage-card">
@@ -778,7 +778,7 @@ function wlRenderBreak(addr, isBc1q) {
       detail: 'Holds unsen',
       miss: 'Not on the unsen holder list' },
     { key: 'stage1', name: 'Bitcoin OG',
-      detail: isBc1q ? 'bc1q with 5+ mainnet txs before the snapshot'
+      detail: isBc1q ? 'Verified bc1q address'
                      : 'bc1p with Ordinals / Runes / BRC-20 / RGB activity',
       miss: 'Not on the Bitcoin OG list' },
     { key: 'stage2', name: 'X Campaign',
