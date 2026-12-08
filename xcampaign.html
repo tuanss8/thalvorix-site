@@ -51,6 +51,13 @@
   .step .btn{margin-top:12px}
   .xc-soon{opacity:.55;pointer-events:none}
   .xc-actions .btn.done,#xc-drop.done{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
+  .xc-connect{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .xc-connect input{flex:1;min-width:140px;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:14px;font-family:inherit;outline:none}
+  .xc-connect input:focus{border-color:#f5c542}
+  .xc-connect input:disabled{opacity:.6}
+  .xc-connect .btn{margin-top:0}
+  #xc-connect.done{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
+  .xc-change{background:none;border:none;color:#9aa3b2;font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -87,23 +94,26 @@
       </div>
 
       <div class="steps">
-        <div class="step"><div class="n">01</div><h3>Like, Repost &amp; Quote</h3>
+        <div class="step"><div class="n">01</div><h3>Connect X</h3>
+          <p>Connect your X account to join the campaign.</p>
+          <div class="xc-connect">
+            <input id="xc-handle" type="text" placeholder="@username" maxlength="16" autocomplete="off" spellcheck="false">
+            <button class="btn small" id="xc-connect" type="button">Connect X</button>
+          </div>
+          <p class="xc-note" id="xc-connect-note">Enter your X username to begin.</p></div>
+        <div class="step"><div class="n">02</div><h3>Like, Repost &amp; Quote</h3>
           <p>Like, repost and quote the official campaign post on X — quoting spreads it to your followers.</p>
           <div class="xc-actions">
-            <a class="btn small" id="xc-like" href="#" target="_blank" rel="noopener">♥ Like on X</a>
-            <a class="btn small" id="xc-repost" href="#" target="_blank" rel="noopener">↻ Repost on X</a>
-            <a class="btn small" id="xc-quote" href="#" target="_blank" rel="noopener">❝ Quote on X</a>
+            <a class="btn small xc-soon" id="xc-like" href="#" target="_blank" rel="noopener">♥ Like on X</a>
+            <a class="btn small xc-soon" id="xc-repost" href="#" target="_blank" rel="noopener">↻ Repost on X</a>
+            <a class="btn small xc-soon" id="xc-quote" href="#" target="_blank" rel="noopener">❝ Quote on X</a>
           </div>
-          <p class="xc-note" id="xc-post-note"></p>
+          <p class="xc-note" id="xc-post-note">Connect X first to unlock these buttons.</p>
         </div>
-        <div class="step"><div class="n">02</div><h3>Drop your address</h3>
+        <div class="step"><div class="n">03</div><h3>Drop your address</h3>
           <p>Paste your Bitcoin address (bc1q / bc1p). One address = one whitelist spot.</p>
           <a class="btn small xc-soon" id="xc-drop" href="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform" target="_blank" rel="noopener">Drop your address</a>
-          <p class="xc-note" id="xc-drop-note">Like + Repost first to unlock this button.</p></div>
-        <div class="step"><div class="n">03</div><h3>Earn a free mint</h3>
-          <p>Each requirement you meet earns 1 free mint.</p>
-          <!-- Check your eligibility hidden for now -->
-          <!-- <a class="btn small" href="whitelist.html">Check your eligibility</a> --></div>
+          <p class="xc-note" id="xc-drop-note">Connect X, then Like + Repost to unlock this button.</p></div>
       </div>
 
       <!-- Closed state -->
@@ -148,22 +158,80 @@ var likeBtn = document.getElementById("xc-like");
 var repostBtn = document.getElementById("xc-repost");
 var quoteBtn = document.getElementById("xc-quote");
 var postNote = document.getElementById("xc-post-note");
+var connectBtn = document.getElementById("xc-connect");
+var handleInput = document.getElementById("xc-handle");
+var connectNote = document.getElementById("xc-connect-note");
 
-/* Like / Repost gating: the address button unlocks only after both are clicked.
-   Quote is optional (spreads the campaign) and does not unlock the button.
-   Progress is kept in localStorage so a refresh does not reset it.
-   NOTE: this is a page-side nudge — the site cannot truly verify the
-   like/repost happened on X without an X login + server check. */
-var liked = false, reposted = false, quoted = false, dropped = false, isClosed = false;
+/* Step 01 Connect X is the gate for the whole flow: Like/Repost/Quote
+   unlock only after connecting, and Drop your address unlocks only after
+   Connect + Like + Repost. Progress is kept in localStorage.
+   NOTE: this is a page-side link of the X handle — the site cannot truly
+   verify the X account without X OAuth + a server. */
+var liked = false, reposted = false, quoted = false, dropped = false, connected = false, xHandle = "", isClosed = false;
 try {
   liked = localStorage.getItem("xc-liked") === "1";
   reposted = localStorage.getItem("xc-reposted") === "1";
   quoted = localStorage.getItem("xc-quoted") === "1";
   dropped = localStorage.getItem("xc-dropped") === "1";
+  connected = localStorage.getItem("xc-connected") === "1";
+  xHandle = localStorage.getItem("xc-xhandle") || "";
 } catch (e) {}
 
+function cleanHandle(v) {
+  return (v || "").trim().replace(/^@+/, "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 15);
+}
+
+function updateConnectUI() {
+  if (connected && xHandle) {
+    handleInput.value = "@" + xHandle;
+    handleInput.disabled = true;
+    connectBtn.classList.add("done");
+    connectBtn.textContent = "✓ Connected as @" + xHandle;
+    if (connectNote) connectNote.innerHTML = "Connected as <b>@" + xHandle + "</b> — <button class=\"xc-change\" id=\"xc-change\" type=\"button\">Change</button>";
+    var ch = document.getElementById("xc-change");
+    if (ch) ch.addEventListener("click", disconnectX);
+  } else {
+    handleInput.disabled = false;
+    connectBtn.classList.remove("done");
+    connectBtn.textContent = "Connect X";
+    if (connectNote) connectNote.textContent = "Enter your X username to begin.";
+  }
+}
+
+function disconnectX() {
+  connected = false;
+  xHandle = "";
+  try {
+    localStorage.removeItem("xc-connected");
+    localStorage.removeItem("xc-xhandle");
+  } catch (e) {}
+  handleInput.value = "";
+  updateConnectUI();
+  updateActionBtns();
+  updateDropBtn();
+}
+
+function updateActionBtns() {
+  var btns = [likeBtn, repostBtn, quoteBtn];
+  if (connected && XC.postUrl) {
+    var id = tweetIdFromUrl(XC.postUrl);
+    likeBtn.href = id ? ("https://x.com/intent/like?tweet_id=" + id) : XC.postUrl;
+    repostBtn.href = id ? ("https://x.com/intent/retweet?tweet_id=" + id) : XC.postUrl;
+    var quoteText = "I'm joining the Thalvorix Geode X Campaign — 1,500 free mint spots, first come, first served! 🪨";
+    quoteBtn.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(quoteText) + "&url=" + encodeURIComponent(XC.postUrl);
+    btns.forEach(function (b) { b.classList.remove("xc-soon"); });
+    if (postNote) postNote.textContent = "";
+    if (liked) markDone(likeBtn, "Liked on X");
+    if (reposted) markDone(repostBtn, "Reposted on X");
+    if (quoted) markDone(quoteBtn, "Quoted on X");
+  } else {
+    btns.forEach(function (b) { b.classList.add("xc-soon"); b.removeAttribute("href"); });
+    if (postNote) postNote.textContent = XC.postUrl ? "Connect X first to unlock these buttons." : "Official post coming soon.";
+  }
+}
+
 function updateDropBtn() {
-  var unlocked = liked && reposted && !isClosed;
+  var unlocked = connected && liked && reposted && !isClosed;
   if (unlocked) {
     dropBtn.classList.remove("xc-soon");
     dropBtn.href = FORM_URL;
@@ -176,7 +244,7 @@ function updateDropBtn() {
   } else {
     dropBtn.classList.add("xc-soon");
     dropBtn.removeAttribute("href");
-    if (dropNote) dropNote.textContent = isClosed ? "Campaign is closed." : "Like + Repost first to unlock this button.";
+    if (dropNote) dropNote.textContent = isClosed ? "Campaign is closed." : "Connect X, then Like + Repost to unlock this button.";
   }
 }
 
@@ -207,26 +275,6 @@ function tweetIdFromUrl(url) {
   return m ? m[1] : null;
 }
 function setupButtons() {
-  if (!XC.postUrl) {
-    likeBtn.classList.add("xc-soon");
-    repostBtn.classList.add("xc-soon");
-    quoteBtn.classList.add("xc-soon");
-    likeBtn.removeAttribute("href");
-    repostBtn.removeAttribute("href");
-    quoteBtn.removeAttribute("href");
-    postNote.textContent = "Official post coming soon.";
-    return;
-  }
-  var id = tweetIdFromUrl(XC.postUrl);
-  likeBtn.href = id ? ("https://x.com/intent/like?tweet_id=" + id) : XC.postUrl;
-  repostBtn.href = id ? ("https://x.com/intent/retweet?tweet_id=" + id) : XC.postUrl;
-  /* Quote: compose a post that links the campaign post, so X shows it as a quote. */
-  var quoteText = "I'm joining the Thalvorix Geode X Campaign — 1,500 free mint spots, first come, first served! 🪨";
-  quoteBtn.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(quoteText) + "&url=" + encodeURIComponent(XC.postUrl);
-  postNote.textContent = "";
-  if (liked) markDone(likeBtn, "Liked on X");
-  if (reposted) markDone(repostBtn, "Reposted on X");
-  if (quoted) markDone(quoteBtn, "Quoted on X");
   likeBtn.addEventListener("click", function () {
     if (!liked) {
       liked = true;
@@ -249,6 +297,27 @@ function setupButtons() {
       try { localStorage.setItem("xc-quoted", "1"); } catch (e) {}
       markDone(quoteBtn, "Quoted on X");
     }
+  });
+  connectBtn.addEventListener("click", function () {
+    if (connected) return;
+    var h = cleanHandle(handleInput.value);
+    if (!h) {
+      if (connectNote) connectNote.textContent = "Please enter a valid X username.";
+      handleInput.focus();
+      return;
+    }
+    connected = true;
+    xHandle = h;
+    try {
+      localStorage.setItem("xc-connected", "1");
+      localStorage.setItem("xc-xhandle", h);
+    } catch (e) {}
+    updateConnectUI();
+    updateActionBtns();
+    updateDropBtn();
+  });
+  handleInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); connectBtn.click(); }
   });
 }
 
@@ -279,6 +348,8 @@ dropBtn.addEventListener("click", function () {
 });
 
 setupButtons();
+updateConnectUI();
+updateActionBtns();
 updateDropBtn();
 refreshCount();
 setInterval(refreshCount, 60000);
