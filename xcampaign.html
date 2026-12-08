@@ -23,6 +23,34 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="stylesheet" href="styles.css">
+<style>
+  .xc-counter{background:rgba(10,11,16,.72);border:1px solid rgba(255,255,255,.08);border-radius:16px;backdrop-filter:blur(10px);padding:28px 24px;text-align:center;margin:0 auto 28px;max-width:640px}
+  .xc-counter .num{font-size:52px;font-weight:800;line-height:1;letter-spacing:-1px}
+  .xc-counter .num small{font-size:22px;font-weight:600;color:#9aa3b2}
+  .xc-counter .lbl{color:#9aa3b2;margin-top:8px}
+  .xc-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:18px}
+  .xc-bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f5c542,#e08a00);transition:width .5s ease}
+  .xc-status{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.4px;background:rgba(46,204,113,.15);color:#2ecc71;border:1px solid rgba(46,204,113,.35)}
+  .xc-status.closed{background:rgba(231,76,60,.15);color:#e74c3c;border-color:rgba(231,76,60,.35)}
+  .xc-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .xc-actions .btn{display:inline-flex;align-items:center;gap:8px}
+  .xc-form{background:rgba(10,11,16,.72);border:1px solid rgba(255,255,255,.08);border-radius:16px;backdrop-filter:blur(10px);padding:28px 24px;margin:0 auto;max-width:640px}
+  .xc-form label{display:block;font-weight:700;margin-bottom:10px;text-align:left}
+  .xc-form .row{display:flex;gap:10px;flex-wrap:wrap}
+  .xc-form input{flex:1;min-width:220px;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:15px;font-family:inherit;outline:none}
+  .xc-form input:focus{border-color:#f5c542}
+  .xc-form input:disabled{opacity:.5}
+  .xc-msg{margin-top:14px;font-size:14px;line-height:1.5;min-height:20px}
+  .xc-msg.ok{color:#2ecc71}
+  .xc-msg.err{color:#e74c3c}
+  .xc-msg.info{color:#9aa3b2}
+  .xc-note{font-size:13px;color:#9aa3b2;margin-top:12px;line-height:1.6}
+  .xc-closed-box{text-align:center;padding:28px 20px}
+  .xc-closed-box h3{font-size:22px;margin:0 0 8px}
+  .xc-closed-box p{color:#9aa3b2}
+  .step .btn{margin-top:12px}
+  .xc-soon{opacity:.55;pointer-events:none}
+</style>
 </head>
 <body>
 <header>
@@ -46,17 +74,43 @@
       <div class="sec-head">
         <p class="kicker">X Campaign</p>
         <h2>Like. Repost. Qualify.</h2>
-        <p>Join the campaign on X to earn a free mint. Like and repost the official campaign post, then submit your Bitcoin address. Each requirement you meet earns 1 free mint.</p>
+        <p><b>1,500 free mint spots. First come, first served.</b> Like and repost the official campaign post, then drop your Bitcoin address below. The first 1,500 get whitelisted for a free mint.</p>
       </div>
+
+      <!-- Live counter -->
+      <div class="xc-counter">
+        <div class="num"><span id="xc-count">—</span> <small>/ 1,500</small></div>
+        <div class="lbl">spots filled</div>
+        <div class="xc-bar"><i id="xc-bar"></i></div>
+        <div><span class="xc-status" id="xc-status">Loading…</span></div>
+      </div>
+
       <div class="steps">
         <div class="step"><div class="n">01</div><h3>Like + Repost</h3>
-          <p>Like and repost the official campaign post on X.</p></div>
-        <div class="step"><div class="n">02</div><h3>Submit your address</h3>
-          <p>Submit a valid Bitcoin address (bc1q / bc1p) for the whitelist.</p></div>
+          <p>Like and repost the official campaign post on X.</p>
+          <div class="xc-actions">
+            <a class="btn small" id="xc-like" href="#" target="_blank" rel="noopener">♥ Like on X</a>
+            <a class="btn small" id="xc-repost" href="#" target="_blank" rel="noopener">↻ Repost on X</a>
+          </div>
+          <p class="xc-note" id="xc-post-note"></p>
+        </div>
+        <div class="step"><div class="n">02</div><h3>Drop your address</h3>
+          <p>Paste your Bitcoin address (bc1q / bc1p). One address = one whitelist spot.</p></div>
         <div class="step"><div class="n">03</div><h3>Earn a free mint</h3>
-          <p>Each requirement you meet earns 1 free mint. Verify it in the Whitelist Checker.</p></div>
+          <p>Each requirement you meet earns 1 free mint. Verify it in the Whitelist Checker.</p>
+          <a class="btn small" href="whitelist.html">Check your eligibility</a></div>
       </div>
-      <div style="text-align:center;margin-top:36px">
+
+      <!-- Address form (Google Form embed — the official, reliable way to collect addresses) -->
+      <div class="xc-form" id="xc-form-box" style="margin-top:28px;padding:12px">
+        <iframe id="xc-iframe" src="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform?embedded=true" width="100%" height="480" frameborder="0" marginheight="0" marginwidth="0" title="X Campaign — submit your Bitcoin address">Loading…</iframe>
+        <p class="xc-note" style="padding:0 12px 8px">Only bc1q (Native SegWit) and bc1p (Taproot) addresses are accepted. Your address is stored only for the X Campaign whitelist. Submissions close automatically once 1,500 spots are filled.</p>
+      </div>
+
+      <!-- Closed state -->
+      <div class="xc-form xc-closed-box" id="xc-closed-box" style="margin-top:28px;display:none">
+        <h3>Campaign closed</h3>
+        <p>All 1,500 spots have been filled. Thank you to everyone who joined — check your eligibility in the Whitelist Checker.</p>
         <a class="btn" href="whitelist.html">Check your eligibility</a>
       </div>
     </div>
@@ -72,5 +126,78 @@
 </footer>
 
 <script src="backgrounds/thalvorix-bg.js" data-scene="x_campaign"></script>
+<script>
+/* X Campaign config.
+   Submissions go through the embedded Google Form (reliable, no sign-in).
+   The live counter is a public GitHub Gist, refreshed by a sync job
+   that counts unique valid addresses from the Form (cap 1,500). */
+var XC = {
+  postUrl: "",  /* TODO: Yazz's official X post URL, e.g. https://x.com/Thalvorix/status/1234567890 */
+  gistApiUrl: "https://api.github.com/gists/ff52958e83c0da238b31084e747568ec",
+  cap: 1500
+};
+
+var countEl = document.getElementById("xc-count");
+var barEl = document.getElementById("xc-bar");
+var statusEl = document.getElementById("xc-status");
+var formBox = document.getElementById("xc-form-box");
+var closedBox = document.getElementById("xc-closed-box");
+
+function setCounter(count, closed) {
+  countEl.textContent = count;
+  barEl.style.width = Math.min(100, (count / XC.cap) * 100) + "%";
+  if (closed) {
+    statusEl.textContent = "CLOSED — all spots filled";
+    statusEl.classList.add("closed");
+    formBox.style.display = "none";
+    closedBox.style.display = "block";
+  } else {
+    statusEl.textContent = "OPEN — first come, first served";
+    statusEl.classList.remove("closed");
+    formBox.style.display = "block";
+    closedBox.style.display = "none";
+  }
+}
+
+/* Like / Repost buttons: use X intent URLs when we know the tweet id, else link to the post. */
+function tweetIdFromUrl(url) {
+  var m = url && url.match(/status\/(\d+)/);
+  return m ? m[1] : null;
+}
+function setupButtons() {
+  var likeBtn = document.getElementById("xc-like");
+  var repostBtn = document.getElementById("xc-repost");
+  var note = document.getElementById("xc-post-note");
+  if (!XC.postUrl) {
+    likeBtn.classList.add("xc-soon");
+    repostBtn.classList.add("xc-soon");
+    likeBtn.removeAttribute("href");
+    repostBtn.removeAttribute("href");
+    note.textContent = "Official post coming soon.";
+    return;
+  }
+  var id = tweetIdFromUrl(XC.postUrl);
+  likeBtn.href = id ? ("https://x.com/intent/like?tweet_id=" + id) : XC.postUrl;
+  repostBtn.href = id ? ("https://x.com/intent/retweet?tweet_id=" + id) : XC.postUrl;
+  note.textContent = "";
+}
+
+/* Live counter: read the public Gist (CORS-enabled). */
+function refreshCount() {
+  return fetch(XC.gistApiUrl)
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var raw = d.files && d.files["xc-count.json"] && d.files["xc-count.json"].content;
+      var data = JSON.parse(raw || "{}");
+      setCounter(data.count || 0, !!data.closed);
+      return data;
+    })
+    .catch(function () { return null; });
+}
+
+setupButtons();
+refreshCount();
+setInterval(refreshCount, 60000);
+</script>
 </body>
 </html>
