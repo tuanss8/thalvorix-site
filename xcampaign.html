@@ -254,9 +254,12 @@ function setupButtons() {
   });
 }
 
-/* Live counter: read the public Gist (CORS-enabled). */
+/* Live counter: read the public Gist (CORS-enabled).
+   Cache-busting timestamp + no-store so the number is always live,
+   never a stale cached 0. */
 function refreshCount() {
-  return fetch(XC.gistApiUrl)
+  var url = XC.gistApiUrl + (XC.gistApiUrl.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
+  return fetch(url, { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       var raw = d.files && d.files["xc-count.json"] && d.files["xc-count.json"].content;
