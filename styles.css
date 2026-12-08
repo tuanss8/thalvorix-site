@@ -335,6 +335,11 @@
     .nav-toggle-cb:checked ~ .nav-links a{display:block;padding:13px 0;
       border-bottom:1px solid rgba(255,255,255,.07);font-size:15px;letter-spacing:.1em}
     .nav-toggle-cb:checked ~ .nav-links a:last-child{border-bottom:0}
+    /* Mobile background: the bg photos are wide (16:9) but a phone is tall
+       and narrow, so object-fit:cover crops to a thin centre slice — and
+       the centre of these cave photos is the dark empty part. Shift the
+       visible slice to the crystal-rich right side so HP looks like PC. */
+    .thalvorix-bg-stage img{object-position:75% center !important}
     .brand{font-size:16px;letter-spacing:.16em;white-space:nowrap}
     .brand-logo{width:26px;height:26px}
     .btn.small{padding:7px 12px;font-size:12px;white-space:nowrap}
