@@ -50,7 +50,7 @@
   .xc-closed-box p{color:#9aa3b2}
   .step .btn{margin-top:12px}
   .xc-soon{opacity:.55;pointer-events:none}
-  .xc-actions .btn.done{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
+  .xc-actions .btn.done,#xc-drop.done{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
 </style>
 </head>
 <body>
@@ -154,11 +154,12 @@ var postNote = document.getElementById("xc-post-note");
    Progress is kept in localStorage so a refresh does not reset it.
    NOTE: this is a page-side nudge — the site cannot truly verify the
    like/repost happened on X without an X login + server check. */
-var liked = false, reposted = false, quoted = false, isClosed = false;
+var liked = false, reposted = false, quoted = false, dropped = false, isClosed = false;
 try {
   liked = localStorage.getItem("xc-liked") === "1";
   reposted = localStorage.getItem("xc-reposted") === "1";
   quoted = localStorage.getItem("xc-quoted") === "1";
+  dropped = localStorage.getItem("xc-dropped") === "1";
 } catch (e) {}
 
 function updateDropBtn() {
@@ -166,7 +167,12 @@ function updateDropBtn() {
   if (unlocked) {
     dropBtn.classList.remove("xc-soon");
     dropBtn.href = FORM_URL;
-    if (dropNote) dropNote.textContent = "✓ Ready — click to fill the form.";
+    if (dropped) {
+      markDone(dropBtn, "Address submitted");
+      if (dropNote) dropNote.textContent = "✓ Address submitted.";
+    } else {
+      if (dropNote) dropNote.textContent = "✓ Ready — click to fill the form.";
+    }
   } else {
     dropBtn.classList.add("xc-soon");
     dropBtn.removeAttribute("href");
@@ -258,6 +264,19 @@ function refreshCount() {
     })
     .catch(function () { return null; });
 }
+
+/* Drop address: mark done (green + checkmark, like Like/Repost) when clicked.
+   The form opens in a new tab on Google Forms, so the site cannot truly
+   detect the submission — the click is the same page-side signal as
+   Like/Repost. State is kept in localStorage so a refresh keeps it. */
+dropBtn.addEventListener("click", function () {
+  if (!dropped && dropBtn.href) {
+    dropped = true;
+    try { localStorage.setItem("xc-dropped", "1"); } catch (e) {}
+    markDone(dropBtn, "Address submitted");
+    if (dropNote) dropNote.textContent = "✓ Address submitted.";
+  }
+});
 
 setupButtons();
 updateDropBtn();
