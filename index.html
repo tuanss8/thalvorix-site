@@ -345,7 +345,7 @@
       <a href="#whitelist">Whitelist</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn small" id="navMintBtn" href="#" target="_blank" rel="noopener">Mint on SatSea</a>
+    <a class="btn small" href="#xcampaign">X Campaign</a>
   </div>
 </header>
 
@@ -360,7 +360,6 @@
       <div class="stats">
         <div class="stat"><b>7,777</b><span>Total supply</span></div>
         <div class="stat"><b>277</b><span>Team reserve</span></div>
-        <div class="stat"><b>3</b><span>Mint phases</span></div>
       </div>
 
       <div class="video-stage-wrap">
@@ -375,7 +374,7 @@
       </div>
 
       <div class="hero-cta">
-        <a class="btn" id="heroMintBtn" href="#" target="_blank" rel="noopener">Mint on SatSea</a>
+        <a class="btn" href="#xcampaign">X Campaign</a>
         <a class="btn ghost" href="#collection">Explore the stones</a>
       </div>
       <p class="hero-note">Public face outside. Private crystal geode core unlocked exclusively for holders.</p>
@@ -405,8 +404,8 @@
           exclusively to its holder.</p>
       </div>
       <div class="steps">
-        <div class="step"><div class="n">01</div><h3>Mint a stone</h3>
-          <p>Mint on SatSea. Each mint is one geode stone.</p></div>
+        <div class="step"><div class="n">01</div><h3>Join the X Campaign</h3>
+          <p>Like and repost the official campaign post on X to qualify for a free mint.</p></div>
         <div class="step"><div class="n">02</div><h3>See the public face</h3>
           <p>The stone exterior — basalt, granite, obsidian or meteorite — is visible to everyone, everywhere.</p></div>
         <div class="step"><div class="n">03</div><h3>Reveal the core</h3>
@@ -443,6 +442,28 @@
     </div>
   </section>
 
+  <!-- ============ X CAMPAIGN ============ -->
+  <section id="xcampaign">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">X Campaign</p>
+        <h2>Like. Repost. Qualify.</h2>
+        <p>Join the campaign on X to earn a free mint. Like and repost the official campaign post, then submit your Bitcoin address. Each requirement you meet earns 1 free mint.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>Like + Repost</h3>
+          <p>Like and repost the official campaign post on X.</p></div>
+        <div class="step"><div class="n">02</div><h3>Submit your address</h3>
+          <p>Submit a valid Bitcoin address (bc1q / bc1p) for the whitelist.</p></div>
+        <div class="step"><div class="n">03</div><h3>Earn a free mint</h3>
+          <p>Each requirement you meet earns 1 free mint. Verify it in the Whitelist Checker.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:36px">
+        <a class="btn" href="#whitelist">Check your eligibility</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ FAQ ============ -->
   <section id="faq">
     <div class="wrap">
@@ -473,7 +494,7 @@
 <footer>
   <div class="wrap foot">
     <div><b>THALVORIX GEODE</b><br>7,777 Bitcoin RGB UDA geode stones.<br>Public face. Private face.</div>
-    <div><b>Links</b><br><a href="#" id="footMintBtn" target="_blank" rel="noopener">Mint on SatSea</a><br><a href="#collection">Collection</a><br><a href="#faq">FAQ</a></div>
+    <div><b>Links</b><br><a href="#xcampaign">X Campaign</a><br><a href="#collection">Collection</a><br><a href="#faq">FAQ</a></div>
     <div><b>Supply</b><br>7,777 total &middot; 277 reserve</div>
   </div>
 </footer>
@@ -492,11 +513,6 @@
 <script src="vendor/three.min.js"></script>
 <script src="split3d.js"></script>
 <script>
-/* ================= CONFIG — edit before launch ================= */
-const CONFIG = {
-  SATSEA_URL: 'https://satsea.xyz/collection/thalvorix-geode', // TODO: ganti ke link koleksi SatSea kamu
-};
-
 const STONES = [
   { id:'0001', name:'Basalt / Quartz',         crystal:'Quartz',    glow:'#e8f2ff' },
   { id:'0002', name:'Granite / Quartz',        crystal:'Quartz',    glow:'#e8f2ff' },
@@ -758,12 +774,6 @@ fetch('whitelist.json?_=' + Date.now())
     wlBtn.disabled = false;
     wlBtn.textContent = 'Check eligibility';
   });
-
-/* ================= MINT LINKS ================= */
-['navMintBtn','heroMintBtn','footMintBtn'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.href = CONFIG.SATSEA_URL;
-});
 </script>
 </body>
 </html>
