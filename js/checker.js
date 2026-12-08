@@ -97,8 +97,8 @@ function wlRenderBreak(addr, isBc1q, liveOG) {
   });
   const freeMints = earned;
   const now = new Date();
-  const checked = 'Checked ' + now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) +
-    ' at ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const checked = 'Checked ' + now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) +
+    ' at ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
   wlResult.className = 'wl-result';
   wlResult.innerHTML = '';
   wlBreak.className = 'wl-break show';
