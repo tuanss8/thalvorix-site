@@ -89,7 +89,6 @@ STONES.forEach(stone => {
       <div class="smoke">${smokeWisps(parseInt(stone.id))}</div>
       <div class="embers">${emberDots(parseInt(stone.id))}</div>
       <div class="sparkles">${sparkles(parseInt(stone.id))}</div>
-      <span class="tag">#${stone.id}</span>
       <span class="state">PUBLIC</span>
     </div>
     <div class="body">
@@ -133,7 +132,7 @@ function openLb(stone) {
   document.getElementById('lbPub').src = 'assets/' + stone.id + '_public.webp';
   document.getElementById('lbPriv').src = 'assets/' + stone.id + '_private.webp';
   document.getElementById('lbName').textContent = stone.name;
-  document.getElementById('lbMeta').textContent = '#' + stone.id + ' · Crystal core: ' + stone.crystal;
+  document.getElementById('lbMeta').textContent = 'Crystal core: ' + stone.crystal;
   lb.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
