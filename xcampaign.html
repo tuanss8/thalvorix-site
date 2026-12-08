@@ -143,7 +143,7 @@
    that counts unique valid addresses from the Form (cap 1,500). */
 var XC = {
   postUrl: "https://x.com/THALVORIX/status/2130296297492218019",
-  gistApiUrl: "https://api.github.com/gists/ff52958e83c0da238b31084e747568ec",
+  gistApiUrl: "https://gist.githubusercontent.com/tuanss8/ff52958e83c0da238b31084e747568ec/raw/xc-count.json",
   cap: 1500
 };
 
@@ -257,16 +257,16 @@ function setupButtons() {
   });
 }
 
-/* Live counter: read the public Gist (CORS-enabled).
+/* Live counter: read the public Gist raw file (NOT the api.github.com
+   endpoint — that API is rate-limited to 60 req/hour and returns 403,
+   which left the counter stuck at 0. The raw file URL has no API limit.
    Cache-busting timestamp + no-store so the number is always live,
    never a stale cached 0. */
 function refreshCount() {
   var url = XC.gistApiUrl + (XC.gistApiUrl.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
   return fetch(url, { cache: "no-store" })
     .then(function (r) { return r.json(); })
-    .then(function (d) {
-      var raw = d.files && d.files["xc-count.json"] && d.files["xc-count.json"].content;
-      var data = JSON.parse(raw || "{}");
+    .then(function (data) {
       setCounter(data.count || 0, !!data.closed);
       return data;
     })
