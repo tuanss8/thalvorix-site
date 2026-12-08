@@ -325,3 +325,20 @@
     .stat b{font-size:21px}
     .lb-pair{grid-template-columns:1fr}
   }
+
+/* ---- No video-like motion inside NFT cards (Yazz: no video display inside the NFT) ----
+   Tapping a stone swaps public -> private instantly, with zero animation. */
+.card .mini .aura,
+.card .mini .priv-bloom,
+.card .mini .slab,
+.card .mini .cracks,
+.card .mini .flash,
+.card .mini .smoke,
+.card .mini .embers,
+.card .mini .sparkles,
+.card .mini .split3d-canvas{display:none !important}
+.card .mini,
+.card .mini .priv,
+.card .mini .pub{animation:none !important;transition:none !important}
+.card.revealed .mini .pub{opacity:0 !important}
+.card.revealed .mini .priv{opacity:1 !important;transform:none !important;filter:none !important}
