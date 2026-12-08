@@ -64,11 +64,14 @@
 <div class="lb" id="lightbox" role="dialog" aria-modal="true">
   <button class="x" id="lbClose" aria-label="Close">&times;</button>
   <div class="lb-box">
-    <div class="lb-pane" style="max-width:520px;margin:0 auto"><img id="lbPub" alt="Public face"><span>PUBLIC</span></div>
+    <div class="lb-pair">
+      <div class="lb-pane"><img id="lbPub" alt="Public face"><span>PUBLIC</span></div>
+      <div class="lb-pane"><img id="lbPriv" alt="Private face — blurred teaser"><span>PRIVATE</span><div class="lb-lock">Revealed only to the holder</div></div>
+    </div>
     <div class="lb-cap"><b id="lbName"></b><span id="lbMeta"></span></div>
   </div>
 </div>
-<script src="js/gallery.js"></script>
+<script src="js/gallery.js?v=2"></script>
 <script src="backgrounds/thalvorix-bg.js" data-scene="collection"></script>
 </body>
 </html>

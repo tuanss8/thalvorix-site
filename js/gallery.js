@@ -20,8 +20,11 @@ STONES.forEach(stone => {
   card.dataset.id = stone.id;
   card.style.setProperty('--glow', stone.glow);
   card.innerHTML = `
-    <div class="mini" title="Tap to view">
+    <div class="mini" title="Tap to reveal / seal">
       <img class="face pub" src="assets/${stone.id}_public.webp" alt="${stone.name} — public stone face" loading="lazy">
+      <img class="face priv" src="assets/${stone.id}_private.webp" alt="${stone.name} — private crystal face, blurred teaser" loading="lazy">
+      <span class="state">PUBLIC</span>
+      <span class="reveal-note">Revealed only to the holder</span>
     </div>
     <div class="body">
       <div class="top-row">
@@ -29,12 +32,16 @@ STONES.forEach(stone => {
       </div>
       <div class="crystal">Crystal core: ${stone.crystal}</div>
       <div class="row">
-        <span class="hint">Hidden crystal core — revealed only to the holder</span>
-        <button class="view" type="button">View</button>
+        <span class="hint">Tap stone to reveal</span>
+        <button class="view" type="button">Dual view</button>
       </div>
     </div>`;
   const mini = card.querySelector('.mini');
-  mini.addEventListener('click', () => openLb(stone));
+  const state = card.querySelector('.state');
+  mini.addEventListener('click', () => {
+    card.classList.toggle('revealed');
+    state.textContent = card.classList.contains('revealed') ? 'PRIVATE' : 'PUBLIC';
+  });
   card.querySelector('.view').addEventListener('click', e => {
     e.stopPropagation();
     openLb(stone);
@@ -46,6 +53,7 @@ STONES.forEach(stone => {
 const lb = document.getElementById('lightbox');
 function openLb(stone) {
   document.getElementById('lbPub').src = 'assets/' + stone.id + '_public.webp';
+  document.getElementById('lbPriv').src = 'assets/' + stone.id + '_private.webp';
   document.getElementById('lbName').textContent = stone.name;
   document.getElementById('lbMeta').textContent = 'Crystal core: ' + stone.crystal;
   lb.classList.add('open');
