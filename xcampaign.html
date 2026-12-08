@@ -99,7 +99,7 @@
         <div class="step"><div class="n">02</div><h3>Drop your address</h3>
           <p>Paste your Bitcoin address (bc1q / bc1p). One address = one whitelist spot.</p>
           <a class="btn small xc-soon" id="xc-drop" href="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform" target="_blank" rel="noopener">Drop your address</a>
-          <p class="xc-note" id="xc-drop-note">Like + Repost dulu untuk membuka tombol ini.</p></div>
+          <p class="xc-note" id="xc-drop-note">Like + Repost first to unlock this button.</p></div>
         <div class="step"><div class="n">03</div><h3>Earn a free mint</h3>
           <p>Each requirement you meet earns 1 free mint.</p>
           <!-- Check your eligibility hidden for now -->
@@ -166,11 +166,11 @@ function updateDropBtn() {
   if (unlocked) {
     dropBtn.classList.remove("xc-soon");
     dropBtn.href = FORM_URL;
-    if (dropNote) dropNote.textContent = "✓ Siap — klik untuk isi form.";
+    if (dropNote) dropNote.textContent = "✓ Ready — click to fill the form.";
   } else {
     dropBtn.classList.add("xc-soon");
     dropBtn.removeAttribute("href");
-    if (dropNote) dropNote.textContent = isClosed ? "Campaign sudah ditutup." : "Like + Repost dulu untuk membuka tombol ini.";
+    if (dropNote) dropNote.textContent = isClosed ? "Campaign is closed." : "Like + Repost first to unlock this button.";
   }
 }
 
