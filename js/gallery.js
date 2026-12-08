@@ -23,7 +23,6 @@ STONES.forEach(stone => {
   card.innerHTML = `
     <div class="mini" title="Tap to reveal / seal">
       <img class="face pub" src="assets/${stone.id}_public.webp" alt="${stone.name} — public stone face" loading="lazy">
-      <img class="face priv" src="assets/${stone.id}_private.webp" alt="${stone.name} — private crystal face, blurred teaser" loading="lazy">
       <span class="state">PUBLIC</span>
       <span class="reveal-note">Revealed only to the holder</span>
     </div>
@@ -69,7 +68,6 @@ if (coreFilter) {
 const lb = document.getElementById('lightbox');
 function openLb(stone) {
   document.getElementById('lbPub').src = 'assets/' + stone.id + '_public.webp';
-  document.getElementById('lbPriv').src = 'assets/' + stone.id + '_private.webp';
   document.getElementById('lbName').textContent = stone.name;
   document.getElementById('lbMeta').textContent = 'Crystal core: ' + stone.crystal;
   lb.classList.add('open');

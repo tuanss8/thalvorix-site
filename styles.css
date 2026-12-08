@@ -205,7 +205,7 @@
     padding:5px 9px;border-radius:999px;background:rgba(7,7,9,.76);border:1px solid var(--border);
     transition:border-color .35s ease,color .35s ease}
   .card.revealed .mini .state{border-color:var(--glow,#fff);color:#fff}
-  .card .mini .reveal-note{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;font-size:13px;font-weight:700;letter-spacing:.08em;line-height:1.5;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.95);opacity:0;pointer-events:none;transition:opacity .5s ease .6s}
+  .card .mini .reveal-note{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;font-size:15px;font-weight:700;letter-spacing:.08em;line-height:1.5;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.95);opacity:0;pointer-events:none;transition:opacity .5s ease .6s}
   .card.revealed .mini .reveal-note{opacity:1}
   .card .body{padding:16px 18px 18px}
   .card .body .top-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
