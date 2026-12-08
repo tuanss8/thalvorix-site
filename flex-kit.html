@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flex Kit — THALVORIX GEODE</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="THALVORIX GEODE — Day-1 Flex Kit">
+<meta property="og:description" content="Day-1 Flex Kit — export a Dark Pixel split-reveal video, PFP and X banner for your Thalvorix Geode. 100% client-side.">
+<meta property="og:url" content="https://thalvorix.xyz/flex-kit.html">
+<meta property="og:image" content="https://thalvorix.xyz/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="THALVORIX GEODE — whole Magma geode stone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="THALVORIX GEODE — Day-1 Flex Kit">
+<meta name="twitter:description" content="Day-1 Flex Kit — export a Dark Pixel split-reveal video, PFP and X banner for your Thalvorix Geode. 100% client-side.">
+<meta name="twitter:image" content="https://thalvorix.xyz/og-image.jpg">
+<meta name="description" content="THALVORIX GEODE Day-1 Flex Kit — 100% client-side Canvas exporter. Split-reveal video, Dark Pixel PFP and X banner, stamped with Name + Crystal Core.">
+<link rel="preload" as="image" href="backgrounds/bg_collection.webp" fetchpriority="high">
+<link rel="icon" href="favicon.ico?v=6">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=6">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+<link rel="stylesheet" href="styles.css?v=20261208_fk">
+<style>
+  .fk-panel{background:rgba(10,11,16,.76);border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:26px;margin-bottom:22px}
+  .fk-panel h3{font-family:Georgia,serif;font-size:18px;margin-bottom:14px}
+  .fk-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .fk-pick{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:8px;cursor:pointer;text-align:center;transition:border-color .15s ease,transform .15s ease}
+  .fk-pick:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .fk-pick.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 6px 22px rgba(216,178,92,.25)}
+  .fk-pick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;image-rendering:pixelated;image-rendering:crisp-edges}
+  .fk-pick span{display:block;font-size:12px;font-weight:700;margin-top:6px;letter-spacing:.04em}
+  .fk-pick small{display:block;font-size:11px;color:var(--muted)}
+  .fk-serial{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .fk-serial label{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+  .fk-serial input{width:130px;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:14px;font-family:inherit;outline:none}
+  .fk-serial input:focus{border-color:#f5c542}
+  .fk-current{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--border-soft)}
+  .fk-current .nm{font-family:Georgia,serif;font-size:20px;font-weight:700}
+  .fk-current .cr{font-size:14px;color:var(--muted)}
+  .fk-current .cr b{color:var(--accent,#d8b25c)}
+  .fk-dot{width:14px;height:14px;border-radius:50%;background:var(--accent,#d8b25c);box-shadow:0 0 12px var(--accent,#d8b25c);flex:none}
+  .fk-toggle{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .fk-toggle .btn,.fk-tabs .btn{margin-top:0}
+  .fk-toggle .btn.active,.fk-tabs .btn.active{background:var(--gold);color:#0a0a0c;border-color:var(--gold)}
+  .fk-mute{margin-left:auto}
+  .fk-stage{background:rgba(10,11,16,.76);border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:22px;text-align:center}
+  .fk-stage canvas{max-width:100%;height:auto;border-radius:12px;image-rendering:pixelated;image-rendering:crisp-edges;background:#050507}
+  .fk-stage canvas.tall{max-width:520px;width:100%}
+  .fk-stage canvas.wide{max-width:760px;width:100%}
+  .fk-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 14px}
+  .fk-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .fk-actions .btn{margin-top:0}
+  .fk-note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+  .fk-status{font-size:13px;color:var(--gold);min-height:18px;margin-top:10px}
+  @media (max-width:640px){
+    .fk-panel{padding:18px}
+    .fk-picker{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+    .fk-mute{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img class="brand-logo" src="logo-nav.png?v=4" alt="Thalvorix Geode logo" width="32" height="32">THALVORIX <span>GEODE</span></a>
+    <nav class="nav-links">
+      <a href="collection.html">Collection</a>
+      <a href="how.html">How it works</a>
+      <a href="whitelist.html">Whitelist</a>
+      <a href="xcampaign.html">X Campaign</a>
+      <a href="flex-kit.html">Flex Kit</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <!-- Mint on SatSea hidden for now (SatSea collection not live yet) -->
+  </div>
+</header>
+
+<main>
+<!-- ============ FLEX KIT ============ -->
+  <section id="flexkit">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Day-1 Flex Kit</p>
+        <h2>Flex your Geode.</h2>
+        <p>Pick your stone, then export a Dark Pixel split-reveal video, PFP or X banner — stamped with its Name and Crystal Core. Everything renders 100% in your browser. Nothing is uploaded.</p>
+      </div>
+
+      <!-- Control panel -->
+      <div class="fk-panel">
+        <h3>1 · Pick your Geode</h3>
+        <div class="fk-picker" id="fk-picker"></div>
+        <div class="fk-serial">
+          <label for="fk-serial">Custom serial</label>
+          <input id="fk-serial" type="number" min="1" max="7777" placeholder="1 – 7777" inputmode="numeric">
+          <button class="btn small ghost" id="fk-serial-go" type="button">Preview</button>
+          <span class="fk-note" id="fk-serial-msg"></span>
+        </div>
+        <div class="fk-current">
+          <span class="fk-dot" id="fk-dot"></span>
+          <span class="nm" id="fk-name">THALVORIX #0009</span>
+          <span class="cr" id="fk-crystal">Magma Core · <b>Breaker</b></span>
+        </div>
+        <div class="fk-toggle" role="group" aria-label="View">
+          <button class="btn small ghost" data-view="sealed" type="button">Sealed (PUBLIC)</button>
+          <button class="btn small ghost" data-view="cracked" type="button">Cracked (PRIVATE)</button>
+          <button class="btn small ghost active" data-view="reveal" type="button">Split Reveal Animation</button>
+          <button class="btn small ghost fk-mute" id="fk-mute" type="button">Sound: On</button>
+        </div>
+      </div>
+
+      <!-- Stage: video / reveal -->
+      <div class="fk-stage" id="fk-stage-video">
+        <canvas id="fk-video" class="tall" width="1080" height="1080"></canvas>
+        <div class="fk-actions">
+          <button class="btn" id="fk-play" type="button">Play Preview</button>
+          <button class="btn ghost" id="fk-dl-video" type="button">Download Video (.webm)</button>
+        </div>
+        <p class="fk-status" id="fk-video-status"></p>
+        <p class="fk-note">4-second retro split-reveal, 1080×1080, 30fps. Recorded live from this canvas.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="fk-tabs" role="tablist" aria-label="Export format">
+        <button class="btn small ghost active" data-tab="video" type="button">Split-Reveal Video</button>
+        <button class="btn small ghost" data-tab="pfp" type="button">PFP</button>
+        <button class="btn small ghost" data-tab="banner" type="button">X Banner</button>
+      </div>
+
+      <!-- Stage: PFP -->
+      <div class="fk-stage" id="fk-stage-pfp" hidden>
+        <canvas id="fk-pfp" class="tall" width="1000" height="1000"></canvas>
+        <div class="fk-actions">
+          <button class="btn" id="fk-dl-pfp" type="button">Download PFP (.png)</button>
+        </div>
+        <p class="fk-note">Dark Pixel PFP, 1000×1000 PNG. Stone + Name + Crystal Core, glowing border in your crystal color.</p>
+      </div>
+
+      <!-- Stage: Banner -->
+      <div class="fk-stage" id="fk-stage-banner" hidden>
+        <canvas id="fk-banner" class="wide" width="1500" height="500"></canvas>
+        <div class="fk-actions">
+          <button class="btn" id="fk-dl-banner" type="button">Download Banner (.png)</button>
+        </div>
+        <p class="fk-note">X / Twitter header, 1500×500 PNG. Public → Private pair, Name, Crystal Core + Class.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>THALVORIX GEODE</b><br>7,777 Bitcoin RGB UDA geode stones.<br>Public face. Private face.</div>
+    <div><b>Links</b><br><a href="collection.html">Collection</a><br><a href="faq.html">FAQ</a></div>
+    <div><b>Supply</b><br>7,777 total</div>
+  </div>
+</footer>
+
+<script src="backgrounds/thalvorix-bg.js?v=20261208_fk" data-scene="collection"></script>
+<script>
+/* ================= FLEX KIT — 100% client-side Canvas exporter ================= */
+const DESIGNS = [
+  { id:'0001', stone:'Basalt',    crystal:'Quartz',       cls:'Resonator',  color:'#e8f2ff' },
+  { id:'0002', stone:'Granite',   crystal:'Quartz',       cls:'Resonator',  color:'#e8f2ff' },
+  { id:'0003', stone:'Obsidian',  crystal:'Quartz',       cls:'Resonator',  color:'#e8f2ff' },
+  { id:'0004', stone:'Meteorite', crystal:'Quartz',       cls:'Resonator',  color:'#e8f2ff' },
+  { id:'0005', stone:'Basalt',    crystal:'Emerald',      cls:'Warden',     color:'#39ff88' },
+  { id:'0006', stone:'Granite',   crystal:'Amethyst',     cls:'Aegis',      color:'#b678ff' },
+  { id:'0007', stone:'Obsidian',  crystal:'Emerald',      cls:'Warden',     color:'#39ff88' },
+  { id:'0008', stone:'Meteorite', crystal:'Gold',         cls:'Prospector', color:'#ffd76a' },
+  { id:'0009', stone:'Basalt',    crystal:'Magma Core',   cls:'Breaker',    color:'#ff5a1f' },
+  { id:'0010', stone:'Obsidian',  crystal:'Void Crystal', cls:'Phaser',     color:'#a06bff' },
+];
+/* Serial -> design index (0-9), from the SatSea item sheet (7,777 rows). */
+const DESIGN_MAP = "0973748483508029461342535953449358610797183718124687250556163689818435571405974221024883648401817387287307423805447306175281763011450233442731642704547650055172436525852401457089503450966447185892047920285333897277412434874596740553833841705098029818246672028780287449300787872794504402318488252317334045283853391639715129380763600734001904340178586225673266870334313422686139323966842260109497869959529197047858820826985787994934634727204571470353855376482366208502421731617694971803487537084107513615072066619177804291250597939130835429381397246526620206944752028286393538164268116876113869099843173484665372727886476579927951110715828237884572881795546843567375123792434923787479304498380260507349927123970438250935855204604325293626819647327097497075110686871885830904773825206831213722450102525265167710505260677533001942235107025968028723424022443695041162882498523415811497155473533675191346786224464360144940702406297419246577863479139193534598363717860575572141493239286021757839583173113645663442882483542823909001472629595307296508946405035302479144229920274544682602969089662427656327789763416933292984007010933754891408619533846774831995403355697252193433886148640505823406807432887515271701767731651848254911853957723472883012386398522733320097453860613335047787814531357279893192776182562830495179478195002832994261962718905861671889165783382542122183849170449512507420543195598647240094815417271311512572779898157242546892224293457835164496235878724485263234465275870222388468784148210091389502097099639000036163728450040278911261890675636338210257005950000322553460734680484142168345350989303247530524179104653047393916282263476395296162532699944460212665077671339456922139072576408982001687668605169363447177000603740158190593076071319936593664457236559804249542250110867490603699895033521164283384149807257797195172846360398139325648235408823296569295959648223678583401912728109910079762903274710143087996100699151346235950314069884976543429535373387048193529776121235605776676215489476824400386429219060104988516301619613681466432145705718674809684659525421847096330035583690859759011098999908708519147908268587689848543705561186760108375093995964303130066836420845222757896680655155748774400787864305437901779233990574869354543459838192265524428451238942698942049685667868185688712092658391430173346055979005410032560319703796484743884191205623163656298787838424530161583795794640903598780050549859701766895248414449405502117240892322560868150512911905340020976643922287899331362900059789131975802353976215786096710411081563556648583050319008135276206625865194844434590058974212068859588429361368027046939807155875352394966371616812655836265706336130898212487046496623955663344856265662781846383908196786281797815519044731546647564795961827319979175272061767562458892294760181365832357057692277673758785416447425594115274665635167934037415743233473930613043822186166421843847202989781919813470676714231495516380303100325511187132583331279350042128406184082701529279005982721368594362252868252665131758521017578281601524476057128784302039975598980979295774594245828421466775991654016032892200602038670302041295539072833645624772361975059735776654588770858125784730178669437968569659991260555406669276290055432209962143025971364266555593739365141993230801723397567719711288606213466786446855720602340834753901749351230884801534286933251676766555404345741129726625250544868422876874359773369688177762893370415149243860965886214993161549430835909815986543594259876877016107281886431058331052547945126891176778862010971870140573780295961605194099982677056039191409895206996830622502016241800374484441669362417221487731076192511325385256028480164784012757732981028218621569271428507258031199474064897506313898551904283843549089268097735516062764488541146162566847788771623028270707505417077323674663082188140731216919408570669212918300569639328305556741448836661151694828834731333308431146153181649862994713352687322131097661552102495157529372975822254624742610073418686333753378541376990280045371277745928200501984123706094046195112455118529347313831107375311802318848577642935496251853568417984144485621832380656871735446415011007051425980647772413809021242902243599152675989543000296944117749147823556653366586608828205073271271261337384982975071127891878822371967621172551651647512977541334345570065005796771951087004506288373961344364148194276154761543514355456714004144416560805258639255150512429551244287957040440040633167330335757861596025037644780248385365494416234920734401134753544906538639863804294653719743560839777117470737802603662108353489525713100027780355711999475757123600092971001022377283051338781220270051356387943962059171424636306944259208527547832939311633040680319956017011446790268206713005299890568963507268184005902622774283781708918372144773932278206119299378799945922936965811425538195885781425928461714895141353978580479456524911603729574873900882597845209100006818392328822321541484321325025956248650166485446439330722683171893096976142557209507328721795604928353730390220574561257155302464356887106058868630181873591099156519487596120139229165364992614175585993484071065720677318269264747718930995946207739177325021716345668519098327721376309647236764547769148466371724686994898364950207371328322628258422608969954190980802356122813440810616570331212527723916168388999665203923470618995159718238523817912290002534286884538183519475469994029391097515075279773591904775635804832064089574437307491394907226448044106083489278698354522924723247774788691822609078091884666072398067810510942857142819391746336548745166859972204439209579363362983043292124145750932327375826453482404027499617465483039161744147062592049278480309941800673315150198243379947794692770989147330117675615761491593971750491257769651128537420805494180951225331208296396700324929062902101007251833120579492908770492882504603586545936366089428767938198054458654709572309580395240703909747638680489748602849235375161168674748939400049174547162764091148618864958569358251006406345601414695828995864036453804208313253667065665145336869475228583289580101258293205094000226646250850090058280277413960067045123916357763718206783388119643515164263919806683718797822740042158504993365328840579322628569313423620330965419828994552547449540743336758958426533742197102049219156178529116146946580299699553741643084910857997211615441983510470230936791616444334914540942350432010490913848524426328598005032484998768710863795815787758809783972194562630965018867654065555763449085896375003411981613540301163895276664299547263868667702579543677102496908623715591517306199328392938855155813468998141313528949563346038868726636071081928157743532388633726850292304756701641980118904715642617855997109329338938218007111909405475862912285801658367266038298833055315937509941037677833146240254745362264969996457529812141922362011215183165790572735819115584207454528069917930260736350613026441307809513097143318508916063064391561552743624128848792111918360629169864893612440273003508223010509275005184133699227361940419583329211271766480310404862861663201933077982330536125281172206142723318600138949041933274054113486787952284979050462877717007556285444184709040583975358255160830027992163636381927968760827085072396061386720051711560786785786386692914598025250301989064852905370900677285123186057608016127374413821442163121258463871379315991400967820451818364309209823642589016669229592110707760332772153250257941183623606632491448512535107199007968661957216980951710648384249974416846617281938113131804400779331713489278778173206660395058989080212070241588928968504658617762995454074112745885640657527691363438027998465898351975081118704239647103049616642609084766162179935239449803261106659639695153029674776791654440307764112989970365374384225686239541281762213177104294667318156786";
+const $ = id => document.getElementById(id);
+const pad4 = n => String(n).padStart(4, '0');
+const state = { serial: 9, designIdx: 8, view: 'reveal', muted: false, tab: 'video', ready: false };
+const accent = () => DESIGNS[state.designIdx].color;
+const nftName = () => 'THALVORIX #' + pad4(state.serial);
+const crystal = () => DESIGNS[state.designIdx].crystal;
+
+/* ---------- images ---------- */
+const IMGS = {};
+function loadImg(src) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Failed to load ' + src)); im.src = src; });
+}
+async function preload() {
+  const jobs = [];
+  DESIGNS.forEach(d => {
+    jobs.push(loadImg('assets/' + d.id + '_public.webp').then(im => IMGS[d.id + '_pub'] = im));
+    jobs.push(loadImg('assets/' + d.id + '_private.webp').then(im => IMGS[d.id + '_priv'] = im));
+  });
+  await Promise.all(jobs);
+}
+const pubImg = () => IMGS[DESIGNS[state.designIdx].id + '_pub'];
+const privImg = () => IMGS[DESIGNS[state.designIdx].id + '_priv'];
+
+/* ---------- Web Audio SFX (procedural, no BGM) ---------- */
+let actx = null;
+function audio() {
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } }
+  if (actx && actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function tone(freq, dur, type, vol, delay) {
+  const a = audio(); if (!a) return;
+  const t0 = a.currentTime + (delay || 0);
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(t0); o.stop(t0 + dur + 0.02);
+}
+function noiseBurst(dur, vol, freq) {
+  const a = audio(); if (!a) return;
+  const len = Math.floor(a.sampleRate * dur);
+  const buf = a.createBuffer(1, len, a.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = a.createBufferSource(); src.buffer = buf;
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.8;
+  const g = a.createGain(); g.gain.value = vol;
+  src.connect(f); f.connect(g); g.connect(a.destination);
+  src.start();
+}
+function sfx(name) {
+  if (state.muted) return;
+  if (name === 'click') tone(880, 0.06, 'square', 0.10);
+  else if (name === 'pop') tone(660, 0.05, 'square', 0.08);
+  else if (name === 'crack') { noiseBurst(0.18, 0.5, 1200); tone(120, 0.18, 'sine', 0.35); }
+  else if (name === 'crystal') { tone(1320, 0.35, 'sine', 0.16); tone(1760, 0.4, 'sine', 0.10, 0.05); }
+  else if (name === 'done') { tone(990, 0.08, 'square', 0.10); tone(1320, 0.12, 'square', 0.10, 0.08); }
+}
+
+/* ---------- seeded random (deterministic animation) ---------- */
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function ctx2d(c) { const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return x; }
+function drawStone(ctx, img, cx, cy, size) {
+  if (!img) return;
+  ctx.drawImage(img, cx - size / 2, cy - size / 2, size, size);
+}
+
+/* ---------- reveal animation (1080x1080, 4s) ---------- */
+const DUR = 4;
+let shards = [], parts = [], cracks = [];
+function seedAnim() {
+  const rnd = mulberry32(state.serial * 7919 + 13);
+  const acc = accent();
+  cracks = [];
+  for (let i = 0; i < 5; i++) {
+    const pts = []; let x = 360 + rnd() * 360, y = 300;
+    pts.push([x, y]);
+    for (let j = 0; j < 6; j++) { x += (rnd() - 0.5) * 170; y += 85 + rnd() * 65; pts.push([x, y]); }
+    cracks.push(pts);
+  }
+  shards = [];
+  for (let i = 0; i < 46; i++) {
+    const ang = rnd() * Math.PI * 2, sp = 130 + rnd() * 430;
+    shards.push({ x: 540, y: 500, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 150, sz: 6 + rnd() * 14, rot: rnd() * Math.PI, vr: (rnd() - 0.5) * 9, col: rnd() < 0.6 ? '#2b2b2e' : acc });
+  }
+  parts = [];
+  for (let i = 0; i < 60; i++) {
+    parts.push({ ang: rnd() * Math.PI * 2, r: 270 + rnd() * 170, sz: 3 + rnd() * 7, sp: 0.3 + rnd() * 0.9, ph: rnd() * Math.PI * 2 });
+  }
+}
+function drawBg(ctx, W, H, acc) {
+  ctx.fillStyle = '#050507'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.025)';
+  const rnd = mulberry32(7);
+  for (let i = 0; i < 90; i++) ctx.fillRect(Math.floor(rnd() * W / 8) * 8, Math.floor(rnd() * H / 8) * 8, 8, 8);
+  ctx.fillStyle = hexA(acc, 0.05);
+  for (let i = 0; i < 24; i++) ctx.fillRect(Math.floor(rnd() * W / 8) * 8, Math.floor(rnd() * H / 8) * 8, 8, 8);
+}
+function drawCracks(ctx, p, acc) {
+  const n = Math.min(cracks.length, Math.floor(p * cracks.length) + 1);
+  ctx.save();
+  ctx.strokeStyle = acc; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+  ctx.shadowColor = acc; ctx.shadowBlur = 14;
+  ctx.globalAlpha = 0.35 + 0.65 * p;
+  for (let i = 0; i < n; i++) {
+    const pts = cracks[i];
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let j = 1; j < pts.length; j++) ctx.lineTo(pts[j][0], pts[j][1]);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawShards(ctx, ts) {
+  if (ts < 0 || ts > 1.4) return;
+  ctx.save();
+  for (const s of shards) {
+    const x = s.x + s.vx * ts, y = s.y + s.vy * ts + 0.5 * 520 * ts * ts;
+    const a = Math.max(0, 1 - ts / 1.2);
+    if (a <= 0) continue;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(s.rot + s.vr * ts);
+    ctx.fillStyle = s.col; ctx.fillRect(-s.sz / 2, -s.sz / 2, s.sz, s.sz);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawAura(ctx, t, acc) {
+  ctx.save();
+  for (const p of parts) {
+    const ang = p.ang + t * p.sp * 0.35;
+    const r = p.r + Math.sin(t * 2 + p.ph) * 14;
+    const x = 540 + Math.cos(ang) * r, y = 500 + Math.sin(ang) * r * 0.85;
+    const a = 0.35 + 0.35 * Math.sin(t * 3 + p.ph);
+    ctx.globalAlpha = Math.max(0.08, a);
+    ctx.fillStyle = acc;
+    ctx.fillRect(x - p.sz / 2, y - p.sz / 2, p.sz, p.sz);
+  }
+  ctx.restore();
+}
+function drawStamp(ctx, alpha) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = 'center';
+  ctx.font = '700 44px monospace, monospace';
+  ctx.fillStyle = '#ece9e2';
+  ctx.fillText(nftName() + '  ·  ' + crystal().toUpperCase(), 540, 972);
+  ctx.font = '700 30px monospace, monospace';
+  ctx.fillStyle = '#9b978e';
+  ctx.fillText('thalvorix.xyz', 540, 1022);
+  ctx.restore();
+}
+function drawRevealFrame(t) {
+  const c = $('fk-video'), ctx = ctx2d(c), acc = accent();
+  const W = 1080, H = 1080, CX = 540, CY = 500, SZ = 640;
+  drawBg(ctx, W, H, acc);
+  if (t < 1) {
+    const bob = Math.sin(t * Math.PI * 2) * 10;
+    drawStone(ctx, pubImg(), CX, CY + bob, SZ);
+  } else if (t < 2) {
+    const p = t - 1, j = p * 7;
+    const jx = (Math.random() - 0.5) * 2 * j, jy = (Math.random() - 0.5) * 2 * j;
+    drawStone(ctx, pubImg(), CX + jx, CY + jy, SZ);
+    drawCracks(ctx, p, acc);
+  } else if (t < 2.4) {
+    const ts = t - 2, k = ts / 0.4;
+    ctx.save(); ctx.globalAlpha = Math.max(0, 1 - k); drawStone(ctx, pubImg(), CX, CY, SZ * (1 - 0.12 * k)); ctx.restore();
+    ctx.save(); ctx.globalAlpha = Math.max(0, 0.85 - ts * 2.2); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    drawShards(ctx, ts);
+  } else {
+    const p = Math.min(1, (t - 2.3) / 0.5);
+    drawShards(ctx, t - 2);
+    drawAura(ctx, t, acc);
+    ctx.save(); ctx.globalAlpha = p;
+    drawStone(ctx, privImg(), CX, CY, SZ * (0.92 + 0.08 * p));
+    ctx.restore();
+    if (t > 3.1) drawStamp(ctx, Math.min(1, (t - 3.1) / 0.5));
+  }
+}
+function drawStatic() {
+  const c = $('fk-video'), ctx = ctx2d(c), acc = accent();
+  drawBg(ctx, 1080, 1080, acc);
+  if (state.view === 'sealed') drawStone(ctx, pubImg(), 540, 500, 640);
+  else drawStone(ctx, privImg(), 540, 500, 640);
+  ctx.save(); ctx.textAlign = 'center';
+  ctx.font = '700 44px monospace, monospace'; ctx.fillStyle = '#ece9e2';
+  ctx.fillText(nftName() + '  ·  ' + crystal().toUpperCase(), 540, 972);
+  ctx.font = '700 30px monospace, monospace'; ctx.fillStyle = '#9b978e';
+  ctx.fillText('thalvorix.xyz', 540, 1022);
+  ctx.restore();
+}
+
+/* ---------- PFP (1000x1000) ---------- */
+function drawPFP() {
+  const c = $('fk-pfp'), ctx = ctx2d(c), acc = accent();
+  const W = 1000, H = 1000;
+  ctx.fillStyle = '#050507'; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.strokeStyle = acc; ctx.lineWidth = 3; ctx.shadowColor = acc; ctx.shadowBlur = 16;
+  ctx.strokeRect(14, 14, W - 28, H - 28);
+  ctx.restore();
+  ctx.fillStyle = acc;
+  const o = 30, L = 54, T = 12;
+  [[o, o, 1, 1], [W - o - L, o, -1, 1], [o, H - o - L, 1, -1], [W - o - L, H - o - L, -1, -1]].forEach(([x, y, sx, sy]) => {
+    ctx.fillRect(x, y, L, T);
+    ctx.fillRect(x, y, T, L);
+  });
+  const img = state.view === 'sealed' ? pubImg() : privImg();
+  drawStone(ctx, img, 500, 460, 620);
+  ctx.save(); ctx.textAlign = 'center';
+  ctx.font = '700 46px monospace, monospace'; ctx.fillStyle = '#ece9e2';
+  ctx.fillText(nftName(), 500, 872);
+  ctx.font = '700 30px monospace, monospace'; ctx.fillStyle = acc;
+  ctx.fillText(crystal().toUpperCase(), 500, 922);
+  ctx.restore();
+}
+
+/* ---------- Banner (1500x500) ---------- */
+function drawBanner() {
+  const c = $('fk-banner'), ctx = ctx2d(c), acc = accent();
+  const W = 1500, H = 500;
+  ctx.fillStyle = '#050507'; ctx.fillRect(0, 0, W, H);
+  const rnd = mulberry32(state.serial * 31 + 5);
+  ctx.fillStyle = 'rgba(255,255,255,0.03)';
+  for (let i = 0; i < 160; i++) ctx.fillRect(Math.floor(rnd() * W / 10) * 10, Math.floor(rnd() * H / 10) * 10, 10, 10);
+  ctx.fillStyle = hexA(acc, 0.07);
+  for (let i = 0; i < 40; i++) ctx.fillRect(Math.floor(rnd() * W / 10) * 10, Math.floor(rnd() * H / 10) * 10, 10, 10);
+  ctx.save(); ctx.textAlign = 'left';
+  ctx.font = '700 62px Georgia, serif'; ctx.fillStyle = '#ece9e2';
+  ctx.fillText('THALVORIX GEODE', 70, 150);
+  ctx.font = '700 36px monospace, monospace'; ctx.fillStyle = '#ece9e2';
+  ctx.fillText(nftName(), 70, 224);
+  ctx.font = '700 30px monospace, monospace'; ctx.fillStyle = acc;
+  ctx.fillText(crystal() + '  ·  ' + DESIGNS[state.designIdx].cls, 70, 278);
+  ctx.font = '700 22px monospace, monospace'; ctx.fillStyle = '#9b978e';
+  ctx.fillText('BITCOIN RGB · DUAL-FACE UDA', 70, 330);
+  ctx.restore();
+  drawStone(ctx, pubImg(), 1085, 250, 230);
+  ctx.save(); ctx.textAlign = 'center'; ctx.font = '700 44px monospace, monospace'; ctx.fillStyle = acc;
+  ctx.fillText('→', 1215, 264); ctx.restore();
+  drawStone(ctx, privImg(), 1335, 250, 230);
+}
+
+/* ---------- animation loop ---------- */
+let rafId = null, animT0 = 0, sfxCrackDone = false, sfxCrystalDone = false;
+function stopAnim() { if (rafId) cancelAnimationFrame(rafId); rafId = null; }
+function playReveal(onDone) {
+  stopAnim();
+  seedAnim();
+  sfxCrackDone = false; sfxCrystalDone = false;
+  animT0 = performance.now();
+  const step = now => {
+    const t = (now - animT0) / 1000;
+    if (t >= 2 && !sfxCrackDone) { sfxCrackDone = true; sfx('crack'); }
+    if (t >= 2.3 && !sfxCrystalDone) { sfxCrystalDone = true; sfx('crystal'); }
+    if (t >= DUR) { drawRevealFrame(DUR); if (onDone) onDone(); return; }
+    drawRevealFrame(t);
+    rafId = requestAnimationFrame(step);
+  };
+  rafId = requestAnimationFrame(step);
+}
+function renderCurrent() {
+  if (state.tab !== 'video') return;
+  if (state.view === 'reveal') playReveal();
+  else { stopAnim(); drawStatic(); }
+}
+
+/* ---------- selection ---------- */
+function updateCurrent() {
+  $('fk-name').textContent = nftName();
+  $('fk-crystal').innerHTML = crystal() + ' · <b>' + DESIGNS[state.designIdx].cls + '</b>';
+  $('fk-dot').style.background = accent();
+  $('fk-dot').style.boxShadow = '0 0 12px ' + accent();
+  document.documentElement.style.setProperty('--accent', accent());
+  document.querySelectorAll('.fk-pick').forEach(b => b.classList.toggle('active', +b.dataset.idx === state.designIdx && state.serial <= 10));
+}
+function selectDesign(idx, serial) {
+  state.designIdx = idx; state.serial = serial;
+  seedAnim();
+  updateCurrent();
+  if (state.tab === 'video') renderCurrent();
+  else if (state.tab === 'pfp') drawPFP();
+  else drawBanner();
+}
+function selectSerial(n) {
+  if (!n || n < 1 || n > 7777) { $('fk-serial-msg').textContent = 'Enter a serial from 1 to 7777.'; return false; }
+  $('fk-serial-msg').textContent = '';
+  const idx = parseInt(DESIGN_MAP[n - 1], 10);
+  selectDesign(idx, n);
+  return true;
+}
+function buildPicker() {
+  const wrap = $('fk-picker');
+  DESIGNS.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'fk-pick'; b.dataset.idx = i;
+    b.innerHTML = '<img src="assets/' + d.id + '_public.webp" alt="Thalvorix Geode #' + d.id + ' public face" loading="lazy"><span>#' + d.id + '</span><small>' + d.crystal + '</small>';
+    b.addEventListener('click', () => { sfx('click'); selectDesign(i, i + 1); });
+    wrap.appendChild(b);
+  });
+}
+
+/* ---------- tabs ---------- */
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  $('fk-stage-video').hidden = tab !== 'video';
+  $('fk-stage-pfp').hidden = tab !== 'pfp';
+  $('fk-stage-banner').hidden = tab !== 'banner';
+  sfx('pop');
+  if (tab === 'video') renderCurrent();
+  else if (tab === 'pfp') drawPFP();
+  else drawBanner();
+}
+
+/* ---------- downloads ---------- */
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function downloadCanvas(canvas, filename, type) {
+  canvas.toBlob(b => { if (b) { downloadBlob(b, filename); sfx('done'); } }, type || 'image/png');
+}
+function pickMime() {
+  const cands = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+  for (const m of cands) { try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
+  return '';
+}
+async function downloadVideo() {
+  const status = $('fk-video-status');
+  if (!window.MediaRecorder) { status.textContent = 'MediaRecorder is not supported in this browser — try Chrome or Edge.'; return; }
+  const mime = pickMime();
+  if (!mime) { status.textContent = 'No supported video recorder found in this browser.'; return; }
+  const c = $('fk-video');
+  let rec;
+  try { rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 8000000 }); }
+  catch (e) { status.textContent = 'Could not start the recorder: ' + e.message; return; }
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const done = new Promise(res => { rec.onstop = res; });
+  status.textContent = 'Recording 4s split-reveal…';
+  $('fk-dl-video').disabled = true;
+  rec.start(100);
+  playReveal(() => { try { rec.stop(); } catch (e) {} });
+  await done;
+  $('fk-dl-video').disabled = false;
+  const ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+  downloadBlob(new Blob(chunks, { type: mime.split(';')[0] }), 'thalvorix-' + pad4(state.serial) + '-split-reveal.' + ext);
+  status.textContent = 'Video saved — ' + nftName() + ' · ' + crystal() + '.';
+}
+
+/* ---------- init ---------- */
+buildPicker();
+document.querySelectorAll('[data-view]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('[data-view]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.view = b.dataset.view;
+    sfx('click');
+    if (state.tab === 'video') renderCurrent();
+    else if (state.tab === 'pfp') drawPFP();
+  });
+});
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+$('fk-serial-go').addEventListener('click', () => { sfx('click'); selectSerial(parseInt($('fk-serial').value, 10)); });
+$('fk-serial').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); selectSerial(parseInt($('fk-serial').value, 10)); } });
+$('fk-play').addEventListener('click', () => { sfx('click'); if (state.tab === 'video') playReveal(); });
+$('fk-dl-video').addEventListener('click', () => { sfx('click'); downloadVideo(); });
+$('fk-dl-pfp').addEventListener('click', () => { sfx('click'); drawPFP(); downloadCanvas($('fk-pfp'), 'thalvorix-' + pad4(state.serial) + '-pfp.png'); });
+$('fk-dl-banner').addEventListener('click', () => { sfx('click'); drawBanner(); downloadCanvas($('fk-banner'), 'thalvorix-' + pad4(state.serial) + '-banner.png'); });
+$('fk-mute').addEventListener('click', () => {
+  state.muted = !state.muted;
+  $('fk-mute').textContent = state.muted ? 'Sound: Off' : 'Sound: On';
+  if (!state.muted) sfx('click');
+});
+preload().then(() => {
+  state.ready = true;
+  selectDesign(8, 9);
+}).catch(err => {
+  $('fk-video-status').textContent = 'Could not load the stone artwork. Please refresh the page.';
+});
+</script>
+</body>
+</html>
