@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection — THALVORIX GEODE</title>
+<meta name="description" content="THALVORIX GEODE — 7,777 realistic geode stones as Bitcoin RGB UDAs on SatSea. Every stone hides a crystal world inside. Public face, private crystal face.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">THALVORIX <span>GEODE</span></a>
+    <nav class="nav-links">
+      <a href="collection.html">Collection</a>
+      <a href="how.html">How it works</a>
+      <a href="whitelist.html">Whitelist</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a class="btn small" href="xcampaign.html">X Campaign</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ COLLECTION ============ -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">The collection</p>
+        <h2>Ten faces. Ten worlds.</h2>
+        <p>Tap any stone to reveal its hidden crystal core, or open the full dual-face comparison.</p>
+      </div>
+      <div class="grid" id="gallery"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>THALVORIX GEODE</b><br>7,777 Bitcoin RGB UDA geode stones.<br>Public face. Private face.</div>
+    <div><b>Links</b><br><a href="xcampaign.html">X Campaign</a><br><a href="collection.html">Collection</a><br><a href="faq.html">FAQ</a></div>
+    <div><b>Supply</b><br>7,777 total &middot; 277 reserve</div>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true">
+  <button class="x" id="lbClose" aria-label="Close">&times;</button>
+  <div class="lb-box">
+    <div class="lb-pair">
+      <div class="lb-pane"><img id="lbPub" alt="Public face"><span>PUBLIC</span></div>
+      <div class="lb-pane"><img id="lbPriv" alt="Private face"><span>PRIVATE</span></div>
+    </div>
+    <div class="lb-cap"><b id="lbName"></b><span id="lbMeta"></span></div>
+  </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="split3d.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>
