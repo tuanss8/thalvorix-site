@@ -342,3 +342,8 @@
 .card .mini .pub{animation:none !important;transition:none !important}
 .card.revealed .mini .pub{opacity:0 !important}
 .card.revealed .mini .priv{opacity:1 !important;transform:none !important;filter:none !important}
+
+/* Crystal Cave background (cinematic, moving) — fixed canvas behind content.
+   Header is sticky z-index 50 already; main/footer sit above the canvas. */
+#caveBg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
