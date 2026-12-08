@@ -61,23 +61,11 @@
   .video-frame{position:relative;z-index:1;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;
     background:#050507;border:1px solid rgba(255,255,255,.11);
     box-shadow:0 28px 80px rgba(0,0,0,.78),0 0 60px rgba(255,90,31,.12)}
-  .video-frame video{width:100%;height:100%;object-fit:cover;
+  .video-frame video, .video-frame img{width:100%;height:100%;object-fit:cover;
     -webkit-mask-image:radial-gradient(ellipse 92% 90% at 50% 50%,#000 74%,transparent 100%);
     mask-image:radial-gradient(ellipse 92% 90% at 50% 50%,#000 74%,transparent 100%)}
   .video-vignette{position:absolute;inset:0;pointer-events:none;z-index:2;
     background:radial-gradient(ellipse 76% 74% at 50% 50%,transparent 58%,rgba(7,7,9,.72) 100%)}
-  .video-badge{position:absolute;left:16px;top:16px;z-index:3;font-size:11px;letter-spacing:.2em;
-    text-transform:uppercase;padding:6px 12px;border-radius:999px;
-    background:rgba(7,7,9,.72);border:1px solid rgba(255,122,51,.42);color:#ffb088;
-    backdrop-filter:blur(6px)}
-  .video-missing{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;
-    align-items:center;justify-content:center;padding:24px;text-align:center;
-    background:rgba(7,7,9,.76);backdrop-filter:blur(4px)}
-  .video-missing.show{display:flex}
-  .video-missing b{font-family:Georgia,serif;font-size:19px;color:var(--gold);margin-bottom:8px}
-  .video-missing p{max-width:440px;font-size:13px;color:var(--muted)}
-  .video-missing code{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:8px;
-    background:rgba(255,255,255,.08);color:var(--text);font-size:12px}
   .stage-caption{margin-top:18px}
   .stage-caption .stone-name{font-family:Georgia,serif;font-size:24px}
   .stage-caption .stone-meta{color:var(--muted);font-size:14px;margin-top:4px}
@@ -112,10 +100,6 @@
      Same layer as the WebGL canvas; the video wins when present.
      translateZ(150px) puts it in front of the CSS layers inside .mini's
      preserve-3d context; scale(0.863) cancels the perspective magnification. */
-  .card .mini .split-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    z-index:7;pointer-events:none;opacity:0;transition:opacity .35s ease;
-    transform:translateZ(150px) scale(0.863)}
-  .card.revealed .mini .split-video{opacity:1}
   .card .mini .aura{position:absolute;inset:-10%;border-radius:50%;pointer-events:none;z-index:2;
     background:radial-gradient(closest-side,var(--glow,#fff) 0%,transparent 68%);
     opacity:0;filter:blur(18px);mix-blend-mode:screen;transition:opacity .9s ease}
@@ -367,7 +351,7 @@
 </header>
 
 <main>
-  <!-- ============ HERO : cinematic split video only ============ -->
+  <!-- ============ HERO : featured stone photo ============ -->
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">7,777 Bitcoin RGB UDAs &middot; SatSea</p>
@@ -383,16 +367,8 @@
       <div class="video-stage-wrap">
         <div class="video-ambient" aria-hidden="true"></div>
         <div class="video-frame">
-          <span class="video-badge">Cinematic Split</span>
-          <video id="heroVideo" autoplay loop muted playsinline preload="auto" poster="assets/0009_public.webp">
-            <source src="assets/hero_split.mp4" type="video/mp4">
-          </video>
+          <img src="assets/0009_public.webp" alt="Basalt / Magma Core — public stone face">
           <div class="video-vignette" aria-hidden="true"></div>
-          <div class="video-missing" id="videoMissing">
-            <b>Pasang Video Sinematik di Folder Assets</b>
-            <p>Download video batu Magma Core dari chat, lalu simpan di dalam folder website dengan nama:</p>
-            <code>assets/hero_split.mp4</code>
-          </div>
         </div>
         <div class="stage-caption">
           <div class="stone-name">Basalt / Magma Core</div>
@@ -557,7 +533,6 @@
 /* ================= CONFIG — edit before launch ================= */
 const CONFIG = {
   SATSEA_URL: 'https://satsea.xyz/collection/thalvorix-geode', // TODO: ganti ke link koleksi SatSea kamu
-  HERO_VIDEO: 'assets/hero_split.mp4',                         // Taruh video sinematik Gemini di sini
 };
 
 const STONES = [
@@ -572,19 +547,6 @@ const STONES = [
   { id:'0009', name:'Basalt / Magma Core',     crystal:'Magma Core',      glow:'#ff5a1f' },
   { id:'0010', name:'Obsidian / Void Crystal', crystal:'Void Crystal', glow:'#a06bff' },
 ];
-
-/* ================= HERO VIDEO CHECK ================= */
-const heroVideo = document.getElementById('heroVideo');
-const videoMissing = document.getElementById('videoMissing');
-const srcEl = heroVideo.querySelector('source');
-if (srcEl) srcEl.src = CONFIG.HERO_VIDEO;
-heroVideo.load();
-heroVideo.addEventListener('error', () => videoMissing.classList.add('show'));
-if (srcEl) srcEl.addEventListener('error', () => videoMissing.classList.add('show'));
-heroVideo.addEventListener('loadeddata', () => {
-  videoMissing.classList.remove('show');
-  heroVideo.play().catch(() => {});
-});
 
 /* ================= GALLERY ================= */
 const gallery = document.getElementById('gallery');
@@ -625,11 +587,6 @@ function sparkles(seed){
   return html;
 }
 
-/* Stones that have their own real video split clip (Gemini quality).
-   Add an entry here when a stone's video is generated — the card then plays
-   the real video instead of the WebGL split. */
-const VIDEO_SPLITS = {'0009': 'assets/hero_split.mp4'};
-
 STONES.forEach(stone => {
   const card = document.createElement('article');
   card.className = 'card';
@@ -669,7 +626,6 @@ STONES.forEach(stone => {
       <div class="smoke">${smokeWisps(parseInt(stone.id))}</div>
       <div class="embers">${emberDots(parseInt(stone.id))}</div>
       <div class="sparkles">${sparkles(parseInt(stone.id))}</div>
-      ${VIDEO_SPLITS[stone.id] ? `<video class="split-video" muted playsinline preload="auto" src="${VIDEO_SPLITS[stone.id]}"></video>` : ''}
       <span class="tag">#${stone.id}</span>
       <span class="state">PUBLIC</span>
     </div>
@@ -701,13 +657,6 @@ const cards = [...gallery.children];
 
 /* Real 3D split (WebGL) — plays on top of the CSS split when available */
 function syncSplit(card){
-  const video = card.querySelector('.split-video');
-  if (video) {
-    if (card.classList.contains('revealed')) { video.currentTime = 0; video.play().catch(()=>{}); }
-    else { video.pause(); video.currentTime = 0; }
-    if (window.Split3D) window.Split3D.stop();
-    return;
-  }
   if (!window.Split3D || !window.Split3D.available) return;
   const stone = STONES.find(s => s.id === card.dataset.id);
   if (!stone) return;
