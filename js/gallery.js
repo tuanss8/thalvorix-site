@@ -18,6 +18,7 @@ STONES.forEach(stone => {
   const card = document.createElement('article');
   card.className = 'card';
   card.dataset.id = stone.id;
+  card.dataset.crystal = stone.crystal;
   card.style.setProperty('--glow', stone.glow);
   card.innerHTML = `
     <div class="mini" title="Tap to reveal / seal">
@@ -48,6 +49,21 @@ STONES.forEach(stone => {
   });
   gallery.appendChild(card);
 });
+
+/* ================= CRYSTAL CORE FILTER (no rarity — Name + Crystal Core only) ================= */
+const coreFilter = document.getElementById('coreFilter');
+if (coreFilter) {
+  coreFilter.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    coreFilter.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const core = btn.dataset.core;
+    gallery.querySelectorAll('.card').forEach(card => {
+      card.classList.toggle('hidden', core !== 'All' && card.dataset.crystal !== core);
+    });
+  });
+}
 
 /* ================= LIGHTBOX ================= */
 const lb = document.getElementById('lightbox');

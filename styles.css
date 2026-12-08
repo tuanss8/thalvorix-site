@@ -362,3 +362,25 @@
 html{background:#050507}
 body,main,section{background:transparent !important}
 header,.card,.wl-box,.faq details{background:rgba(10,11,16,0.72) !important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* ---- How It Works: 3 utility pillars + 6 crystal classes (dark glass) ---- */
+.how-block{margin-top:46px}
+.how-block > h3{font-family:Georgia,serif;font-size:clamp(22px,3vw,28px);margin-bottom:8px}
+.how-block > p.sub{color:var(--muted);font-size:15px;margin-bottom:20px;max-width:760px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.pillar{background:rgba(10,11,16,.72);border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:28px}
+.pillar .n{font-family:Georgia,serif;font-size:15px;color:var(--gold);letter-spacing:.2em}
+.pillar h4{font-family:Georgia,serif;font-size:20px;margin:10px 0 8px}
+.pillar p{color:var(--muted);font-size:14px}
+.crystals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.crystal-card{background:rgba(10,11,16,.72);border:1px solid var(--border);border-top:3px solid var(--cc,#d8b25c);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:22px}
+.crystal-card .cc-name{font-family:Georgia,serif;font-size:19px}
+.crystal-card .cc-role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cc,#d8b25c);margin:4px 0 10px}
+.crystal-card p{color:var(--muted);font-size:14px}
+.how-note{margin-top:18px;color:var(--muted);font-size:14px;font-style:italic;text-align:center}
+#how .step{background:rgba(10,11,16,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* Collection: crystal-core filter */
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.filter-btn{background:rgba(10,11,16,.72);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:600;letter-spacing:.04em;padding:8px 16px;border-radius:999px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .15s ease,color .15s ease,background .15s ease}
+.filter-btn:hover{border-color:var(--gold);color:var(--gold)}
+.filter-btn.active{background:var(--gold);border-color:var(--gold);color:#0a0a0c}
