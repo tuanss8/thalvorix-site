@@ -31,10 +31,15 @@ function wlClassify(addr) {
   return { type: 'invalid' };
 }
 /* Live OG check (mempool.space / blockstream.info, tx_count only — balance is never read).
-   bc1q needs >= 5 mainnet txs; bc1p needs >= 1 (history confirmed). Returns
-   { ok, txCount } or null when the live check could not run (then list-only applies). */
+   STRICT (Yazz 2026-12-08): a tx count alone must never grant eligibility.
+   bc1q needs >= 5 mainnet txs (verified live). bc1p needs Ordinals / Runes /
+   BRC-20 / RGB activity, which a tx count CANNOT prove — so the live check
+   never grants bc1p OG; bc1p comes only from the snapshot list (verified with
+   a dedicated indexer). Returns { ok, txCount, need, live } or null when the
+   live check could not run (then list-only applies). */
 async function wlLiveOG(addr, isBc1q) {
   const bases = ['https://blockstream.info/api', 'https://mempool.space/api'];
+  let txCount = null;
   for (const base of bases) {
     try {
       const ctrl = new AbortController();
@@ -43,12 +48,14 @@ async function wlLiveOG(addr, isBc1q) {
       clearTimeout(timer);
       if (!resp.ok) continue;
       const data = await resp.json();
-      const txCount = (data.chain_stats && data.chain_stats.tx_count) || 0;
-      const need = isBc1q ? 5 : 1;
-      return { ok: txCount >= need, txCount: txCount, need: need };
+      txCount = (data.chain_stats && data.chain_stats.tx_count) || 0;
+      break;
     } catch (e) { /* try next base */ }
   }
-  return null;
+  if (isBc1q) {
+    return { ok: txCount !== null && txCount >= 5, txCount: txCount, need: 5, live: true };
+  }
+  return { ok: false, txCount: txCount, need: null, live: false };
 }
 /* One row per requirement. Each met requirement earns 1 free mint (max 4). */
 function wlRenderBreak(addr, isBc1q, liveOG) {
@@ -59,9 +66,11 @@ function wlRenderBreak(addr, isBc1q, liveOG) {
     ? 'Verified on-chain: ' + liveOG.txCount + ' mainnet tx(s)'
     : (isBc1q ? 'Verified bc1q address'
               : 'bc1p with Ordinals / Runes / BRC-20 / RGB activity');
-  const ogMiss = (liveOG && !liveOG.ok)
+  const ogMiss = (liveOG && liveOG.live && !liveOG.ok)
     ? 'Only ' + liveOG.txCount + ' mainnet tx(s) — need \u2265 ' + liveOG.need
-    : 'Not on the Bitcoin OG list';
+    : (!isBc1q
+        ? 'bc1p needs Ordinals / Runes / BRC-20 / RGB activity — tx count alone does not qualify; verified at snapshot'
+        : 'Not on the Bitcoin OG list');
   const rows = [
     { key: 'rgb', name: 'RGB holder',
       detail: 'Holds RGB assets',
