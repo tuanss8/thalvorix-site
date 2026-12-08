@@ -326,18 +326,28 @@
     .lb-pair{grid-template-columns:1fr}
   }
 
-/* ---- Dark Pixel gallery (Yazz: crossfade + scale, no 2D scissor/cut) ----
-   Tapping a stone crossfades public -> private with a gentle scale.
+/* ---- Dark Pixel gallery (Yazz: plain crossfade, NO effect on tap) ----
+   Tapping a stone only crossfades public -> private (opacity). No scale,
+   no zoom, no flash, no lightning, no glow, no particles.
    image-rendering keeps every pixel block sharp on high-res screens. */
+.card .mini .aura,
+.card .mini .priv-bloom,
+.card .mini .slab,
+.card .mini .cracks,
+.card .mini .flash,
+.card .mini .smoke,
+.card .mini .embers,
+.card .mini .sparkles,
+.card .mini .split3d-canvas{display:none !important}
 .card .mini .face{image-rendering:pixelated;image-rendering:crisp-edges;
   -webkit-mask-image:none;mask-image:none;
-  transition:opacity .6s ease,transform .6s ease}
-.card .mini .pub{opacity:1;transform:scale(1);z-index:2;
-  transition:opacity .6s ease,transform .6s ease}
-.card .mini .priv{opacity:0;transform:scale(1.06);z-index:1;filter:none;
-  transition:opacity .6s ease,transform .6s ease}
-.card.revealed .mini .pub{opacity:0;transform:scale(1.06);z-index:1}
-.card.revealed .mini .priv{opacity:1;transform:scale(1);z-index:2;filter:none}
+  transition:opacity .5s ease}
+.card .mini .pub{opacity:1;transform:none;z-index:2;
+  transition:opacity .5s ease}
+.card .mini .priv{opacity:0;transform:none;z-index:1;filter:none;
+  transition:opacity .5s ease}
+.card.revealed .mini .pub{opacity:0;transform:none;z-index:1}
+.card.revealed .mini .priv{opacity:1;transform:none;z-index:2;filter:none}
 .lb-pane img{image-rendering:pixelated;image-rendering:crisp-edges}
 
 
