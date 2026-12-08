@@ -50,6 +50,7 @@
   .xc-closed-box p{color:#9aa3b2}
   .step .btn{margin-top:12px}
   .xc-soon{opacity:.55;pointer-events:none}
+  .xc-actions .btn.done{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
 </style>
 </head>
 <body>
@@ -86,20 +87,23 @@
       </div>
 
       <div class="steps">
-        <div class="step"><div class="n">01</div><h3>Like + Repost</h3>
-          <p>Like and repost the official campaign post on X.</p>
+        <div class="step"><div class="n">01</div><h3>Like, Repost &amp; Quote</h3>
+          <p>Like, repost and quote the official campaign post on X — quoting spreads it to your followers.</p>
           <div class="xc-actions">
             <a class="btn small" id="xc-like" href="#" target="_blank" rel="noopener">♥ Like on X</a>
             <a class="btn small" id="xc-repost" href="#" target="_blank" rel="noopener">↻ Repost on X</a>
+            <a class="btn small" id="xc-quote" href="#" target="_blank" rel="noopener">❝ Quote on X</a>
           </div>
           <p class="xc-note" id="xc-post-note"></p>
         </div>
         <div class="step"><div class="n">02</div><h3>Drop your address</h3>
           <p>Paste your Bitcoin address (bc1q / bc1p). One address = one whitelist spot.</p>
-          <a class="btn small" id="xc-drop" href="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform" target="_blank" rel="noopener">Drop your address</a></div>
+          <a class="btn small xc-soon" id="xc-drop" href="https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform" target="_blank" rel="noopener">Drop your address</a>
+          <p class="xc-note" id="xc-drop-note">Like + Repost dulu untuk membuka tombol ini.</p></div>
         <div class="step"><div class="n">03</div><h3>Earn a free mint</h3>
-          <p>Each requirement you meet earns 1 free mint. Verify it in the Whitelist Checker.</p>
-          <a class="btn small" href="whitelist.html">Check your eligibility</a></div>
+          <p>Each requirement you meet earns 1 free mint.</p>
+          <!-- Check your eligibility hidden for now -->
+          <!-- <a class="btn small" href="whitelist.html">Check your eligibility</a> --></div>
       </div>
 
       <!-- Closed state -->
@@ -132,26 +136,63 @@ var XC = {
   cap: 1500
 };
 
+var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfrSnoxdZJA-x20cdIsMTBDG_fx-F_c8u7nZJP9AyCnwpkjYQ/viewform";
+
 var countEl = document.getElementById("xc-count");
 var barEl = document.getElementById("xc-bar");
 var statusEl = document.getElementById("xc-status");
 var dropBtn = document.getElementById("xc-drop");
+var dropNote = document.getElementById("xc-drop-note");
 var closedBox = document.getElementById("xc-closed-box");
+var likeBtn = document.getElementById("xc-like");
+var repostBtn = document.getElementById("xc-repost");
+var quoteBtn = document.getElementById("xc-quote");
+var postNote = document.getElementById("xc-post-note");
+
+/* Like / Repost gating: the address button unlocks only after both are clicked.
+   Quote is optional (spreads the campaign) and does not unlock the button.
+   Progress is kept in localStorage so a refresh does not reset it.
+   NOTE: this is a page-side nudge — the site cannot truly verify the
+   like/repost happened on X without an X login + server check. */
+var liked = false, reposted = false, quoted = false, isClosed = false;
+try {
+  liked = localStorage.getItem("xc-liked") === "1";
+  reposted = localStorage.getItem("xc-reposted") === "1";
+  quoted = localStorage.getItem("xc-quoted") === "1";
+} catch (e) {}
+
+function updateDropBtn() {
+  var unlocked = liked && reposted && !isClosed;
+  if (unlocked) {
+    dropBtn.classList.remove("xc-soon");
+    dropBtn.href = FORM_URL;
+    if (dropNote) dropNote.textContent = "✓ Siap — klik untuk isi form.";
+  } else {
+    dropBtn.classList.add("xc-soon");
+    dropBtn.removeAttribute("href");
+    if (dropNote) dropNote.textContent = isClosed ? "Campaign sudah ditutup." : "Like + Repost dulu untuk membuka tombol ini.";
+  }
+}
+
+function markDone(btn, label) {
+  btn.classList.add("done");
+  btn.textContent = "✓ " + label;
+}
 
 function setCounter(count, closed) {
   countEl.textContent = count;
   barEl.style.width = Math.min(100, (count / XC.cap) * 100) + "%";
-  if (closed) {
+  isClosed = !!closed;
+  if (isClosed) {
     statusEl.textContent = "CLOSED — all spots filled";
     statusEl.classList.add("closed");
-    dropBtn.classList.add("xc-soon");
-    dropBtn.removeAttribute("href");
     closedBox.style.display = "block";
   } else {
     statusEl.textContent = "OPEN — first come, first served";
     statusEl.classList.remove("closed");
     closedBox.style.display = "none";
   }
+  updateDropBtn();
 }
 
 /* Like / Repost buttons: use X intent URLs when we know the tweet id, else link to the post. */
@@ -160,21 +201,49 @@ function tweetIdFromUrl(url) {
   return m ? m[1] : null;
 }
 function setupButtons() {
-  var likeBtn = document.getElementById("xc-like");
-  var repostBtn = document.getElementById("xc-repost");
-  var note = document.getElementById("xc-post-note");
   if (!XC.postUrl) {
     likeBtn.classList.add("xc-soon");
     repostBtn.classList.add("xc-soon");
+    quoteBtn.classList.add("xc-soon");
     likeBtn.removeAttribute("href");
     repostBtn.removeAttribute("href");
-    note.textContent = "Official post coming soon.";
+    quoteBtn.removeAttribute("href");
+    postNote.textContent = "Official post coming soon.";
     return;
   }
   var id = tweetIdFromUrl(XC.postUrl);
   likeBtn.href = id ? ("https://x.com/intent/like?tweet_id=" + id) : XC.postUrl;
   repostBtn.href = id ? ("https://x.com/intent/retweet?tweet_id=" + id) : XC.postUrl;
-  note.textContent = "";
+  /* Quote: compose a post that links the campaign post, so X shows it as a quote. */
+  var quoteText = "I'm joining the Thalvorix Geode X Campaign — 1,500 free mint spots, first come, first served! 🪨";
+  quoteBtn.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(quoteText) + "&url=" + encodeURIComponent(XC.postUrl);
+  postNote.textContent = "";
+  if (liked) markDone(likeBtn, "Liked on X");
+  if (reposted) markDone(repostBtn, "Reposted on X");
+  if (quoted) markDone(quoteBtn, "Quoted on X");
+  likeBtn.addEventListener("click", function () {
+    if (!liked) {
+      liked = true;
+      try { localStorage.setItem("xc-liked", "1"); } catch (e) {}
+      markDone(likeBtn, "Liked on X");
+      updateDropBtn();
+    }
+  });
+  repostBtn.addEventListener("click", function () {
+    if (!reposted) {
+      reposted = true;
+      try { localStorage.setItem("xc-reposted", "1"); } catch (e) {}
+      markDone(repostBtn, "Reposted on X");
+      updateDropBtn();
+    }
+  });
+  quoteBtn.addEventListener("click", function () {
+    if (!quoted) {
+      quoted = true;
+      try { localStorage.setItem("xc-quoted", "1"); } catch (e) {}
+      markDone(quoteBtn, "Quoted on X");
+    }
+  });
 }
 
 /* Live counter: read the public Gist (CORS-enabled). */
@@ -191,6 +260,7 @@ function refreshCount() {
 }
 
 setupButtons();
+updateDropBtn();
 refreshCount();
 setInterval(refreshCount, 60000);
 </script>
