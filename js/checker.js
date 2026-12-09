@@ -152,6 +152,8 @@ fetch('whitelist.json?_=' + Date.now())
   .then(d => { WL = d || { lists: {} }; wlLoaded = true; })
   .catch(() => { wlLoaded = false; })
   .finally(() => {
-    wlBtn.disabled = false;
+    // CHECKER PAUSED (Yazz 2026-12-09): keep button disabled until he says re-enable.
+    // To re-enable: set wlBtn.disabled = false below.
+    wlBtn.disabled = true;
     wlBtn.textContent = 'Check eligibility';
   });

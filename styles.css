@@ -294,6 +294,10 @@
   .wl-note{margin-top:16px;font-size:13px;color:var(--dim);text-align:center}
   .wl-note{margin-top:16px;font-size:13px;color:var(--dim);text-align:center}
   .wl-note b{color:var(--muted)}
+  .wl-soon{margin:0 0 16px;font-size:15px;color:var(--muted);text-align:center;line-height:1.6}
+  .wl-soon b{color:var(--text)}
+  .wl-soon a{color:var(--gold);font-weight:700}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
 
   /* faq */
   .faq{max-width:720px;margin:0 auto}
