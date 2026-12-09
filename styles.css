@@ -430,3 +430,47 @@ header,.card,.wl-box,.faq details{background:rgba(10,11,16,0.72) !important;back
 .modal ul{color:var(--muted);font-size:15px;line-height:1.7;margin:6px 0 0;padding-left:20px}
 .modal ul b{color:#ece9e2}
 @media (max-width:640px){.modal{padding:24px 20px}.modal h3{font-size:21px}}
+
+/* ---- Post-Mint Mechanics (index: Roadmap follow-up) ----
+   Reuses the site's own patterns: --gold/--muted/--dim vars, dark-glass
+   cards (rgba(10,11,16,.72) + var(--border) + 16px radius + blur 10px),
+   Georgia serif headings, .sec-head spacing, 640px mobile breakpoint. */
+.pillars.four{grid-template-columns:repeat(2,1fr)}
+.pm-pill{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:7px 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);margin-top:16px}
+.pm-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.pm-tab{background:rgba(10,11,16,.72);border:1px solid var(--border);color:var(--text);
+  font-size:13px;font-weight:600;letter-spacing:.04em;padding:10px 20px;border-radius:999px;
+  cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:border-color .15s ease,color .15s ease,background .15s ease}
+.pm-tab:hover{border-color:var(--gold);color:var(--gold)}
+.pm-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pm-tab.active{background:var(--gold);border-color:var(--gold);color:#0a0a0c}
+.pm-panel{display:none}
+.pm-panel.active{display:block}
+.pm-badge{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:12px;text-align:center}
+.pm-panel h3{font-family:Georgia,serif;font-size:clamp(22px,3vw,28px);margin-bottom:8px;text-align:center}
+.pm-intro{color:var(--muted);font-size:15px;margin:0 auto 24px;max-width:760px;text-align:center}
+.pm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.pm-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.pm-card{background:rgba(10,11,16,.72);border:1px solid var(--border);border-radius:16px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:26px}
+.pm-card h4{font-family:Georgia,serif;font-size:20px;margin-bottom:8px}
+.pm-card p{color:var(--muted);font-size:14px}
+.pm-subhead{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,24px);margin:34px 0 6px;text-align:center}
+.pm-subnote{color:var(--muted);font-size:14px;text-align:center;margin-bottom:20px}
+.pm-factions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pm-faction{background:rgba(10,11,16,.72);border:1px solid var(--border);border-top:3px solid var(--cc,#d8b25c);
+  border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:22px}
+.pm-faction .cc-name{font-family:Georgia,serif;font-size:19px}
+.pm-faction .cc-role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cc,#d8b25c);margin:4px 0 10px}
+.pm-faction p{color:var(--muted);font-size:14px}
+.pm-twists{margin-top:20px}
+.pm-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+.pm-strip .pm-card h4{font-size:19px}
+@media (max-width:640px){
+  .pillars.four{grid-template-columns:1fr}
+  .pm-grid-2,.pm-strip{grid-template-columns:1fr}
+  .pm-tab{padding:9px 16px;font-size:12px}
+}
