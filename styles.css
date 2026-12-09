@@ -474,21 +474,3 @@ header,.card,.wl-box,.faq details{background:rgba(10,11,16,0.72) !important;back
   .pm-grid-2,.pm-strip{grid-template-columns:1fr}
   .pm-tab{padding:9px 16px;font-size:12px}
 }
-
-/* ---- Pixel accents (Dark Pixel identity; backgrounds stay smooth) ----
-   1. .px-divider — pixel strip between sections (6 crystal colors).
-   2. Stepped pixel corners on roadmap pillars + faction cards.
-   3. Pixel diamond before every section kicker. */
-.px-divider{height:20px;max-width:520px;margin:0 auto;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='20'%3E%3Crect x='1' y='1' width='8' height='8' fill='%23e8f2ff'/%3E%3Crect x='11' y='1' width='8' height='8' fill='%2339ff88'/%3E%3Crect x='21' y='1' width='8' height='8' fill='%23b678ff'/%3E%3Crect x='31' y='1' width='8' height='8' fill='%23ffd76a'/%3E%3Crect x='41' y='1' width='8' height='8' fill='%23ff5a1f'/%3E%3Crect x='51' y='1' width='8' height='8' fill='%23a06bff'/%3E%3Crect x='1' y='11' width='8' height='8' fill='%23a06bff'/%3E%3Crect x='11' y='11' width='8' height='8' fill='%23ff5a1f'/%3E%3Crect x='21' y='11' width='8' height='8' fill='%23ffd76a'/%3E%3Crect x='31' y='11' width='8' height='8' fill='%23b678ff'/%3E%3Crect x='41' y='11' width='8' height='8' fill='%2339ff88'/%3E%3Crect x='51' y='11' width='8' height='8' fill='%23e8f2ff'/%3E%3C/svg%3E") repeat-x center/60px 20px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
-  image-rendering:pixelated}
-.pillar,.pm-faction{position:relative}
-.pillar::before,.pillar::after,.pm-faction::before,.pm-faction::after{content:"";position:absolute;width:4px;height:4px;pointer-events:none;z-index:1}
-.pillar::before{top:-2px;left:-2px;background:var(--gold);box-shadow:4px 0 0 var(--gold),8px 0 0 var(--gold),0 4px 0 var(--gold),0 8px 0 var(--gold)}
-.pillar::after{bottom:-2px;right:-2px;background:var(--gold);box-shadow:-4px 0 0 var(--gold),-8px 0 0 var(--gold),0 -4px 0 var(--gold),0 -8px 0 var(--gold)}
-.pm-faction::before{top:-2px;left:-2px;background:var(--cc,#d8b25c);box-shadow:4px 0 0 var(--cc,#d8b25c),8px 0 0 var(--cc,#d8b25c),0 4px 0 var(--cc,#d8b25c),0 8px 0 var(--cc,#d8b25c)}
-.pm-faction::after{bottom:-2px;right:-2px;background:var(--cc,#d8b25c);box-shadow:-4px 0 0 var(--cc,#d8b25c),-8px 0 0 var(--cc,#d8b25c),0 -4px 0 var(--cc,#d8b25c),0 -8px 0 var(--cc,#d8b25c)}
-.kicker::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;
-  background:var(--gold);transform:rotate(45deg);vertical-align:middle}
