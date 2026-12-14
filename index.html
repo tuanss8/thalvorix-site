@@ -23,6 +23,9 @@ section{padding:80px 5vw;max-width:1150px;margin:0 auto}
 h2{font-size:clamp(30px,5vw,44px);color:#d4af37;text-align:center;letter-spacing:3px;margin-bottom:14px}
 .lead{text-align:center;color:#b8ae94;max-width:720px;margin:0 auto 44px;line-height:1.7}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.el-grid{grid-template-columns:repeat(5,1fr);gap:14px}
+.el-grid .card{padding:16px}
+@media(max-width:900px){.el-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 .card{background:#111824;border:1px solid #d4af3733;border-radius:16px;padding:28px;text-align:center}
 .card h3{color:#d4af37;margin-bottom:10px;font-size:20px}
 .card p{color:#b8ae94;line-height:1.65;font-size:15px}
@@ -83,7 +86,7 @@ footer{text-align:center;padding:44px 5vw;color:#8a8064;border-top:1px solid #d4
 <section id="elements">
   <h2>Five Elements</h2>
   <p class="lead">Every Qiling is born of one element. Element decides its appearance, personality, cultivation speed, and final evolution paths.</p>
-  <div class="grid">
+  <div class="grid el-grid">
     <div class="card el-card"><img src="assets/fire.webp" alt="Fire"><h3>Fire 火</h3><p>Bold and fierce. Fastest QI growth, ember mane, golden horns.</p></div>
     <div class="card el-card"><img src="assets/water.webp" alt="Water"><h3>Water 水</h3><p>Calm and wise. Steady cultivation, crystal mane, moonlit grace.</p></div>
     <div class="card el-card"><img src="assets/wood.webp" alt="Wood"><h3>Wood 木</h3><p>Gentle and nurturing. Grows stronger with time, antlers of living wood.</p></div>
