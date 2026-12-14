@@ -24,11 +24,14 @@ section{padding:80px 5vw;max-width:1150px;margin:0 auto}
 h2{font-family:'Ma Shan Zheng',serif;font-weight:400;font-size:clamp(34px,5vw,50px);color:#1f1a12;text-align:center;letter-spacing:3px;margin-bottom:14px}
 .lead{text-align:center;color:#4a4030;max-width:760px;margin:0 auto 44px;font-size:21px;line-height:1.65}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.el-grid{grid-template-columns:repeat(5,1fr);gap:14px}
+.el-grid{grid-template-columns:repeat(6,1fr);gap:14px}
+.el-grid .card{grid-column:span 2}
+.el-grid .card:nth-child(4){grid-column:2/span 2}
+.el-grid .card:nth-child(5){grid-column:4/span 2}
 .util-grid{grid-template-columns:repeat(2,1fr)}
 @media(max-width:700px){.util-grid{grid-template-columns:1fr}}
 .el-grid .card{padding:16px}
-@media(max-width:900px){.el-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+@media(max-width:900px){.el-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.el-grid .card,.el-grid .card:nth-child(4),.el-grid .card:nth-child(5){grid-column:auto}}
 .card{background:#f4ecd8;border:1px solid #2b241826;border-radius:16px;padding:28px;text-align:center}
 .card h3{color:#b03a2e;margin-bottom:10px;font-size:24px}
 .card p{color:#4a4030;line-height:1.6;font-size:18px}
