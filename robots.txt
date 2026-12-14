@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://thalvorix.xyz/sitemap.xml
