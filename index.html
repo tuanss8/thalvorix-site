@@ -1,1 +1,115 @@
-<!DOCTYPE html><html><head><title>Thalvorix</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thalvorix Qilin — Living Spirit Beasts on BNB Chain</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0e14;color:#e8e0cc;font-family:Georgia,'Times New Roman',serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;position:fixed;top:0;left:0;right:0;background:rgba(10,14,20,.85);backdrop-filter:blur(8px);z-index:10}
+.logo{font-size:26px;letter-spacing:4px;color:#d4af37}
+nav a{color:#e8e0cc;text-decoration:none;margin-left:24px;font-size:15px}
+nav a:hover{color:#d4af37}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 5vw 60px;background:radial-gradient(ellipse at center,#16202e 0%,#0a0e14 70%)}
+.hero h1{font-size:clamp(48px,9vw,96px);letter-spacing:10px;color:#d4af37}
+.hero .sub{font-size:clamp(17px,2.5vw,24px);margin:16px 0 8px;color:#f0e6cc}
+.hero p{max-width:680px;line-height:1.7;color:#b8ae94}
+.hero-imgs{display:flex;gap:16px;margin:40px 0;flex-wrap:wrap;justify-content:center}
+.hero-imgs img{width:200px;height:200px;object-fit:cover;border-radius:14px;border:1px solid #d4af3755}
+.btn{display:inline-block;background:#d4af37;color:#0a0e14;padding:15px 42px;border-radius:30px;text-decoration:none;font-weight:bold;letter-spacing:1px;margin:6px}
+.btn.ghost{background:transparent;color:#d4af37;border:1px solid #d4af37}
+section{padding:80px 5vw;max-width:1150px;margin:0 auto}
+h2{font-size:clamp(30px,5vw,44px);color:#d4af37;text-align:center;letter-spacing:3px;margin-bottom:14px}
+.lead{text-align:center;color:#b8ae94;max-width:720px;margin:0 auto 44px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#111824;border:1px solid #d4af3733;border-radius:16px;padding:28px;text-align:center}
+.card h3{color:#d4af37;margin-bottom:10px;font-size:20px}
+.card p{color:#b8ae94;line-height:1.65;font-size:15px}
+.el-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.evo{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
+.evo .stage{background:#111824;border:1px solid #d4af3733;border-radius:14px;padding:20px 16px;min-width:150px}
+.evo .stage b{color:#d4af37;display:block;font-size:17px;margin-bottom:6px}
+.evo .stage span{color:#b8ae94;font-size:13px;line-height:1.5;display:block}
+.evo .arrow{color:#d4af37;font-size:24px}
+.stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;text-align:center}
+.stats b{font-size:40px;color:#d4af37;display:block}
+.stats span{color:#b8ae94}
+footer{text-align:center;padding:44px 5vw;color:#8a8064;border-top:1px solid #d4af3722}
+@media(max-width:640px){nav a{margin-left:12px;font-size:13px}.hero-imgs img{width:140px;height:140px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">THALVORIX QILIN</div>
+  <div><a href="#elements">Elements</a><a href="#evolution">Evolution</a><a href="#utility">Utility</a><a href="#mint">Mint</a></div>
+</nav>
+
+<div class="hero">
+  <h1>THALVORIX<br>QILIN</h1>
+  <div class="sub">3,333 Living Spirit Beasts on BNB Chain</div>
+  <p>Not a picture. A living digital beast that cultivates, evolves, and works for its holder. Every Qiling has its own element, personality, and destiny — raise it from a cub to a Heavenly Qilin, and watch its artwork transform on-chain.</p>
+  <div class="hero-imgs">
+    <img src="assets/evo-cub.webp" alt="Qiling Cub Level 1">
+    <img src="assets/evo-adult.webp" alt="Adult Qiling Level 30">
+    <img src="assets/evo-heavenly.webp" alt="Heavenly Qiling Level 100">
+  </div>
+  <div>
+    <a class="btn" href="#mint">Mint Your Qiling</a>
+    <a class="btn ghost" href="#evolution">How Evolution Works</a>
+  </div>
+</div>
+
+<section>
+  <div class="stats">
+    <div><b>3,333</b><span>Spirit Beasts</span></div>
+    <div><b>5</b><span>Elements</span></div>
+    <div><b>5</b><span>Evolution Stages</span></div>
+    <div><b>∞</b><span>QI to Earn</span></div>
+  </div>
+</section>
+
+<section id="elements">
+  <h2>Five Elements</h2>
+  <p class="lead">Every Qiling is born of one element. Element decides its appearance, personality, cultivation speed, and final evolution paths.</p>
+  <div class="grid">
+    <div class="card el-card"><img src="assets/fire.webp" alt="Fire"><h3>Fire 火</h3><p>Bold and fierce. Fastest QI growth, ember mane, golden horns.</p></div>
+    <div class="card el-card"><img src="assets/water.webp" alt="Water"><h3>Water 水</h3><p>Calm and wise. Steady cultivation, crystal mane, moonlit grace.</p></div>
+    <div class="card el-card"><img src="assets/wood.webp" alt="Wood"><h3>Wood 木</h3><p>Gentle and nurturing. Grows stronger with time, antlers of living wood.</p></div>
+    <div class="card el-card"><img src="assets/metal.webp" alt="Metal"><h3>Metal 金</h3><p>Regal and unbreakable. Armored scales of silver and gold.</p></div>
+    <div class="card el-card"><img src="assets/earth.webp" alt="Earth"><h3>Earth 土</h3><p>Patient and mighty. Stone body with glowing golden cracks.</p></div>
+  </div>
+</section>
+
+<section id="evolution">
+  <h2>Evolution</h2>
+  <p class="lead">Cultivate every epoch to earn QI. Reach the threshold and your Qiling evolves — its NFT artwork itself transforms in your wallet and on OpenSea. Choose your path: pure element, lightning, or frost. No two final forms are alike.</p>
+  <div class="evo">
+    <div class="stage"><b>Lv.1 Cub</b><span>Small, curious,<br>first sparks of QI</span></div><div class="arrow">→</div>
+    <div class="stage"><b>Lv.10 Young</b><span>Horns branch out,<br>mane begins to glow</span></div><div class="arrow">→</div>
+    <div class="stage"><b>Lv.30 Adult</b><span>Element aura awakens,<br>quest access opens</span></div><div class="arrow">→</div>
+    <div class="stage"><b>Lv.50 Grand</b><span>Crystal wings,<br>path evolution chosen</span></div><div class="arrow">→</div>
+    <div class="stage"><b>Lv.100 Heavenly</b><span>Legendary form,<br>maximum QI yield</span></div>
+  </div>
+</section>
+
+<section id="utility">
+  <h2>Utility</h2>
+  <p class="lead">Your Qiling is an AI agent companion that works while you sleep.</p>
+  <div class="grid">
+    <div class="card"><h3>Auto-Cultivate</h3><p>Your beast cultivates QI every epoch automatically via its agent API. QI converts to token allocation at Ascension.</p></div>
+    <div class="card"><h3>Chat Companion</h3><p>Talk to your Qiling on this site. Each one answers in its own personality — fierce, calm, playful, regal.</p></div>
+    <div class="card"><h3>Quests &amp; Battles</h3><p>Send your Qiling on quests and battles against other holders. Higher level, greater rewards.</p></div>
+    <div class="card"><h3>Holder Rewards</h3><p>Allowlist for future drops, raffles, voting on the story, and revenue-funded prize pools.</p></div>
+  </div>
+</section>
+
+<section id="mint">
+  <h2>Mint</h2>
+  <p class="lead">Phase 1 — Free mint for allowlisted wallets, 1 per wallet.<br>Phase 2 — Public mint, 1 per wallet.<br>AI agents welcome: your agent can cultivate for you around the clock.</p>
+  <div style="text-align:center"><a class="btn" href="#">Mint on OpenSea — Coming Soon</a></div>
+</section>
+
+<footer>Thalvorix Qilin — Living Spirit Beasts on BNB Chain</footer>
+</body>
+</html>
