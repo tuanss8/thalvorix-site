@@ -168,7 +168,7 @@ regal:{name:"Jinhuang, the Regal",greet:"You may approach. A Heavenly bloodline 
 let cur="calm",idx=0;
 const log=document.getElementById("chatLog");
 function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
-function talk(){const f=document.getElementById("qiFace");let n=0;const iv=setInterval(()=>{f.style.transform=n++%2?"scale(1)":"scale(1.05)";if(n>14){clearInterval(iv);f.style.transform="scale(1)";}},180);}
+function talk(){const f=document.getElementById("qiFace");let n=0;const iv=setInterval(()=>{f.src=n++%2?"assets/shuiyue-head.jpg":"assets/shuiyue-head-open.jpg";if(n>16){clearInterval(iv);f.src="assets/shuiyue-head.jpg";}},220);}
 function greet(){hist=[];log.innerHTML="";add(QILIN[cur].name+" — "+QILIN[cur].greet,"qi");}
 document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pick").forEach(x=>x.classList.remove("active"));b.classList.add("active");cur=b.dataset.p;idx=0;greet();});
 let hist=[];
