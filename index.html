@@ -125,11 +125,11 @@ footer{text-align:center;padding:44px 5vw;color:#7a6c52;border-top:1px solid #2b
   </div>
 </section>
 
-<section id="chat" style="display:none">
+<section id="chat">
   <h2>Chat Companion</h2>
-  <p class="lead">Choose a Qiling and talk to it. Each one answers in its own personality.</p>
+  <p class="lead">Your Qiling is waiting. Talk to it.</p>
   <div class="chat-box">
-    <div class="chat-pick">
+    <div class="chat-pick" style="display:none">
       <button data-p="fierce" class="pick active">🔥 Fierce</button>
       <button data-p="calm" class="pick">💧 Calm</button>
       <button data-p="playful" class="pick">🌿 Playful</button>
@@ -165,7 +165,7 @@ playful:{name:"Lingye, the Playful",greet:"You're here, you're here! Did you bri
  lines:["I chased my own tail for an hour. Great training, probably!","Level up, level up! I can feel my horns growing!","Let's battle someone! I'll win, then we celebrate!","Cultivating is fun when you imagine the QI as fireflies.","When I'm Heavenly, I'll still play. Promise!"]},
 regal:{name:"Jinhuang, the Regal",greet:"You may approach. A Heavenly bloodline does not wait for just anyone.",
  lines:["My lineage is Tianmai. Few Qilin carry such destiny.","Cultivation proceeds as it should. Perfection takes epochs.","Holders of a regal Qilin are remembered. Choose wisely.","Quests are beneath me — yet I shall win them anyway.","When I ascend, it will be an event, not an accident."]}};
-let cur="fierce",idx=0;
+let cur="calm",idx=0;
 const log=document.getElementById("chatLog");
 function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
 function greet(){hist=[];log.innerHTML="";add(QILIN[cur].name+" — "+QILIN[cur].greet,"qi");}
