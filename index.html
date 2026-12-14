@@ -168,11 +168,11 @@ regal:{name:"Jinhuang, the Regal",greet:"You may approach. A Heavenly bloodline 
 let cur="calm",idx=0;
 const log=document.getElementById("chatLog");
 function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
-function talk(){const f=document.getElementById("qiFace");let n=0;const iv=setInterval(()=>{f.src=n++%2?"assets/shuiyue-head.jpg":"assets/shuiyue-head-open.jpg";if(n>16){clearInterval(iv);f.src="assets/shuiyue-head.jpg";}},220);}
+function talk(){const f=document.getElementById("qiFace");let n=0;const iv=setInterval(()=>{f.src=n++%2?"assets/shuiyue-head.jpg":"assets/shuiyue-head-open.jpg";if(n>30){clearInterval(iv);f.src="assets/shuiyue-head.jpg";}},220);}
 function greet(){hist=[];log.innerHTML="";add(QILIN[cur].name+" — "+QILIN[cur].greet,"qi");}
 document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pick").forEach(x=>x.classList.remove("active"));b.classList.add("active");cur=b.dataset.p;idx=0;greet();});
 let hist=[];
-async function send(){const i=document.getElementById("chatInput");const t=i.value.trim();if(!t)return;add(t,"me");i.value="";
+async function send(){const i=document.getElementById("chatInput");const t=i.value.trim();if(!t)return;add(t,"me");i.value="";talk();
  try{const r=await fetch("https://qilin-chat-api-tuanss8.vercel.app/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({personality:cur,message:t,history:hist})});
   const j=await r.json();if(!j.reply)throw 0;
   hist.push({role:"user",content:t},{role:"assistant",content:j.reply});talk();add(j.reply,"qi");
@@ -189,5 +189,5 @@ greet();
 </section>
 
 <footer>Thalvorix Qilin — Living Spirit Beasts on BNB Chain</footer>
-</body>
+<img src="assets/shuiyue-head-open.jpg" style="display:none" alt=""></body>
 </html>
