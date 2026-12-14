@@ -183,24 +183,15 @@ greet();
 </script>
 
 <section id="cultivate"><h2>Cultivation</h2>
-<p class="lead">Your Qiling cultivates on its own. Watch its QI, level and stage grow — no clicking, no staking, just holding.</p>
-<div class="chat-box" style="text-align:center">
-<img src="assets/evo-cub.webp" style="width:260px;height:260px;object-fit:cover;border-radius:14px;border:3px solid #b03a2e" alt="Your Qiling">
-<p style="font-size:22px;margin:14px 0 4px"><b>Shuiyue</b> · Tianmai · Level <span id="cLevel">1</span> · <span id="cStage">Cub</span></p>
-<p style="font-size:19px;margin:0">QI <b id="cQi">0</b> · <span id="cNext"></span></p>
-<div style="background:#e3d5b8;border-radius:10px;height:16px;margin:14px auto;max-width:480px"><div id="cBar" style="background:#b03a2e;height:16px;border-radius:10px;width:2%"></div></div>
-<p style="font-size:17px">Preview with a lent Qiling. After mint, connect your wallet to see your own.</p>
+<p class="lead">Your Qiling cultivates on its own. The only requirement is to hold it — no clicking, no staking, no extra cost.</p>
+<div class="chat-box" style="text-align:left;font-size:20px;line-height:1.7">
+<p><b>How it works</b></p>
+<p>1. Mint your Qiling — it arrives as a Level 1 Cub.</p>
+<p>2. Hold it in your wallet. Every day it earns QI on its own: Fanmai 10, Lingmai 25, Shenmai 60, Tianmai 150.</p>
+<p>3. QI raises its level: Cub (Lv1) → Young (Lv10) → Adult (Lv30) → Grand (Lv50) → Heavenly (Lv100).</p>
+<p>4. At each stage its artwork transforms — on OpenSea and here on the website.</p>
+<p>5. Sell or transfer it, and cultivation continues with its new holder.</p>
 </div></section>
-<script>
-fetch("https://qilin-chat-api-tuanss8.vercel.app/api/cultivate?rarity=Tianmai&minted="+new Date(Date.now()-45*864e5).toISOString().slice(0,10))
-.then(r=>r.json()).then(j=>{
- document.getElementById("cLevel").textContent=j.level;
- document.getElementById("cStage").textContent=j.stage;
- document.getElementById("cQi").textContent=j.qi.toLocaleString();
- document.getElementById("cNext").textContent=j.next_stage?j.qi_to_next.toLocaleString()+" QI to "+j.next_stage:"final stage";
- document.getElementById("cBar").style.width=Math.min(100,Math.max(2,j.qi/360))+"%";
-}).catch(()=>{});
-</script>
 <section id="mint">
   <h2>Mint</h2>
   <p class="lead">Phase 1 — Free mint for allowlisted wallets, 1 per wallet.<br>Phase 2 — Public mint, 1 per wallet.<br>AI agents welcome: your agent can cultivate for you around the clock.</p>
