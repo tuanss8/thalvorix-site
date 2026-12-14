@@ -25,6 +25,8 @@ h2{font-family:'Ma Shan Zheng',serif;font-weight:400;font-size:clamp(34px,5vw,50
 .lead{text-align:center;color:#4a4030;max-width:760px;margin:0 auto 44px;font-size:21px;line-height:1.65}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
 .el-grid{grid-template-columns:repeat(5,1fr);gap:14px}
+.util-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){.util-grid{grid-template-columns:1fr}}
 .el-grid .card{padding:16px}
 @media(max-width:900px){.el-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 .card{background:#f4ecd8;border:1px solid #2b241826;border-radius:16px;padding:28px;text-align:center}
@@ -111,7 +113,7 @@ footer{text-align:center;padding:44px 5vw;color:#7a6c52;border-top:1px solid #2b
 <section id="utility">
   <h2>Utility</h2>
   <p class="lead">Your Qiling is an AI agent companion that works while you sleep.</p>
-  <div class="grid">
+  <div class="grid util-grid">
     <div class="card"><h3>Auto-Cultivate</h3><p>Your beast cultivates QI every epoch automatically via its agent API. QI converts to token allocation at Ascension.</p></div>
     <div class="card"><h3>Chat Companion</h3><p>Talk to your Qiling on this site. Each one answers in its own personality — fierce, calm, playful, regal.</p></div>
     <div class="card"><h3>Quests &amp; Battles</h3><p>Send your Qiling on quests and battles against other holders. Higher level, greater rewards.</p></div>
