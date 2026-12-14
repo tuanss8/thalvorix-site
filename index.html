@@ -36,11 +36,12 @@ h2{font-family:'Ma Shan Zheng',serif;font-weight:400;font-size:clamp(34px,5vw,50
 .card h3{color:#b03a2e;margin-bottom:10px;font-size:24px}
 .card p{color:#4a4030;line-height:1.6;font-size:18px}
 .el-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:16px}
-.evo{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
-.evo .stage{background:#f4ecd8;border:1px solid #2b241826;border-radius:14px;padding:20px 16px;min-width:150px}
+.evo{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:nowrap;text-align:center}
+@media(max-width:900px){.evo{flex-wrap:wrap}}
+.evo .stage{background:#f4ecd8;border:1px solid #2b241826;border-radius:14px;padding:20px 12px;flex:1;min-width:0}
 .evo .stage b{color:#b03a2e;display:block;font-size:21px;margin-bottom:6px}
 .evo .stage span{color:#4a4030;font-size:17px;line-height:1.55;display:block}
-.evo .arrow{color:#b03a2e;font-size:24px}
+.evo .arrow{color:#b03a2e;font-size:24px;align-self:center}
 .stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;text-align:center}
 .stats b{font-size:44px;color:#1f1a12;display:block}
 .stats span{color:#4a4030;font-size:19px}
