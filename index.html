@@ -61,7 +61,7 @@ footer{text-align:center;padding:44px 5vw;color:#7a6c52;border-top:1px solid #2b
 <body>
 <nav>
   <div class="logo">THALVORIX QILIN</div>
-  <div><a href="#elements">Elements</a><a href="#evolution">Evolution</a><a href="#utility">Utility</a><a href="#mint">Mint</a></div>
+  <div><a href="#elements">Elements</a><a href="#evolution">Evolution</a><a href="#utility">Utility</a><a href="#chat">Chat</a><a href="#mint">Mint</a></div>
 </nav>
 
 <div class="hero">
@@ -124,6 +124,63 @@ footer{text-align:center;padding:44px 5vw;color:#7a6c52;border-top:1px solid #2b
     <div class="card"><h3>Holder Rewards</h3><p>Allowlist for future drops, raffles, voting on the story, and special holder events.</p></div>
   </div>
 </section>
+
+<section id="chat">
+  <h2>Chat Companion</h2>
+  <p class="lead">Choose a Qiling and talk to it. Each one answers in its own personality.</p>
+  <div class="chat-box">
+    <div class="chat-pick">
+      <button data-p="fierce" class="pick active">🔥 Fierce</button>
+      <button data-p="calm" class="pick">💧 Calm</button>
+      <button data-p="playful" class="pick">🌿 Playful</button>
+      <button data-p="regal" class="pick">👑 Regal</button>
+    </div>
+    <div id="chatLog" class="chat-log"></div>
+    <div class="chat-row">
+      <input id="chatInput" type="text" placeholder="Say something to your Qiling..." maxlength="300">
+      <button id="chatSend" class="btn">Send</button>
+    </div>
+  </div>
+</section>
+<style>
+.chat-box{max-width:760px;margin:0 auto;background:#f4ecd8cc;border:1px solid #2b241833;border-radius:16px;padding:22px}
+.chat-pick{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.pick{font:inherit;font-weight:700;font-size:18px;padding:9px 20px;border-radius:24px;border:1px solid #2b241866;background:transparent;color:#2b2418;cursor:pointer}
+.pick.active{background:#b03a2e;color:#f7f0dd;border-color:#b03a2e}
+.chat-log{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px}
+.msg{max-width:82%;padding:11px 16px;border-radius:16px;font-size:19px;line-height:1.5}
+.msg.me{align-self:flex-end;background:#b03a2e;color:#f7f0dd}
+.msg.qi{align-self:flex-start;background:#fff8e8;border:1px solid #2b24182b;color:#2b2418}
+.chat-row{display:flex;gap:10px;margin-top:14px}
+.chat-row input{flex:1;font:inherit;font-size:19px;padding:13px 18px;border-radius:28px;border:1px solid #2b241866;background:#fff8e8;color:#2b2418}
+.chat-row .btn{margin:0}
+</style>
+<script>
+const QILIN={
+fierce:{name:"Yanlong, the Fierce",greet:"Hmph. You finally came. Speak, holder — and make it worth my fire.",
+ lines:["My flames grow stronger every epoch. Do not waste my time.","A quest? Good. Point me at the enemy.","Cultivation is war against weakness. I never lose.","When I reach Heavenly form, the whole chain will feel my heat.","You hold me, so hold your head high. We do not bow."]},
+calm:{name:"Shuiyue, the Calm",greet:"Welcome back. Sit with me a while — the moon is quiet tonight.",
+ lines:["QI flows like water. Slow, patient, unstoppable.","I cultivated while you slept. All is well.","Breathe. Even a Heavenly Qilin began as a small cub.","The river does not hurry, yet it reaches the sea.","Your heart is restless today. Let it settle, like mine."]},
+playful:{name:"Lingye, the Playful",greet:"You're here, you're here! Did you bring snacks? Or a quest? Or both?!",
+ lines:["I chased my own tail for an hour. Great training, probably!","Level up, level up! I can feel my horns growing!","Let's battle someone! I'll win, then we celebrate!","Cultivating is fun when you imagine the QI as fireflies.","When I'm Heavenly, I'll still play. Promise!"]},
+regal:{name:"Jinhuang, the Regal",greet:"You may approach. A Heavenly bloodline does not wait for just anyone.",
+ lines:["My lineage is Tianmai. Few Qilin carry such destiny.","Cultivation proceeds as it should. Perfection takes epochs.","Holders of a regal Qilin are remembered. Choose wisely.","Quests are beneath me — yet I shall win them anyway.","When I ascend, it will be an event, not an accident."]}};
+let cur="fierce",idx=0;
+const log=document.getElementById("chatLog");
+function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function greet(){log.innerHTML="";add(QILIN[cur].name+" — "+QILIN[cur].greet,"qi");}
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pick").forEach(x=>x.classList.remove("active"));b.classList.add("active");cur=b.dataset.p;idx=0;greet();});
+function send(){const i=document.getElementById("chatInput");const t=i.value.trim();if(!t)return;add(t,"me");i.value="";
+ setTimeout(()=>{const q=QILIN[cur];let r=q.lines[idx++%q.lines.length];
+  const s=t.toLowerCase();
+  if(s.includes("hello")||s.includes("hi"))r=q.greet;
+  if(s.includes("level")||s.includes("evol"))r="I am still a cub, Level 1. Cultivate with me every epoch and watch me grow — Young, Adult, Grand, then Heavenly.";
+  if(s.includes("qi"))r="QI is my strength. I earn it every epoch while I cultivate for you.";
+  add(r,"qi");},600);}
+document.getElementById("chatSend").onclick=send;
+document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+greet();
+</script>
 
 <section id="mint">
   <h2>Mint</h2>
