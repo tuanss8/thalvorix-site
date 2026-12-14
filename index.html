@@ -61,7 +61,7 @@ footer{text-align:center;padding:44px 5vw;color:#7a6c52;border-top:1px solid #2b
 <body>
 <nav>
   <div class="logo">THALVORIX QILIN</div>
-  <div><a href="#elements">Elements</a><a href="#evolution">Evolution</a><a href="#utility">Utility</a><a href="#chat">Chat</a><a href="#mint">Mint</a></div>
+  <div><a href="#elements">Elements</a><a href="#evolution">Evolution</a><a href="#utility">Utility</a><a href="#chat">Chat</a><a href="#cultivate">Cultivation</a><a href="#mint">Mint</a></div>
 </nav>
 
 <div class="hero">
@@ -182,6 +182,25 @@ document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="
 greet();
 </script>
 
+<section id="cultivate"><h2>Cultivation</h2>
+<p class="lead">Your Qiling cultivates on its own. Watch its QI, level and stage grow — no clicking, no staking, just holding.</p>
+<div class="chat-box" style="text-align:center">
+<img src="assets/evo-cub.webp" style="width:260px;height:260px;object-fit:cover;border-radius:14px;border:3px solid #b03a2e" alt="Your Qiling">
+<p style="font-size:22px;margin:14px 0 4px"><b>Shuiyue</b> · Tianmai · Level <span id="cLevel">1</span> · <span id="cStage">Cub</span></p>
+<p style="font-size:19px;margin:0">QI <b id="cQi">0</b> · <span id="cNext"></span></p>
+<div style="background:#e3d5b8;border-radius:10px;height:16px;margin:14px auto;max-width:480px"><div id="cBar" style="background:#b03a2e;height:16px;border-radius:10px;width:2%"></div></div>
+<p style="font-size:17px">Preview with a lent Qiling. After mint, connect your wallet to see your own.</p>
+</div></section>
+<script>
+fetch("https://qilin-chat-api-tuanss8.vercel.app/api/cultivate?rarity=Tianmai&minted="+new Date(Date.now()-45*864e5).toISOString().slice(0,10))
+.then(r=>r.json()).then(j=>{
+ document.getElementById("cLevel").textContent=j.level;
+ document.getElementById("cStage").textContent=j.stage;
+ document.getElementById("cQi").textContent=j.qi.toLocaleString();
+ document.getElementById("cNext").textContent=j.next_stage?j.qi_to_next.toLocaleString()+" QI to "+j.next_stage:"final stage";
+ document.getElementById("cBar").style.width=Math.min(100,Math.max(2,j.qi/360))+"%";
+}).catch(()=>{});
+</script>
 <section id="mint">
   <h2>Mint</h2>
   <p class="lead">Phase 1 — Free mint for allowlisted wallets, 1 per wallet.<br>Phase 2 — Public mint, 1 per wallet.<br>AI agents welcome: your agent can cultivate for you around the clock.</p>
