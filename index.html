@@ -168,15 +168,14 @@ regal:{name:"Jinhuang, the Regal",greet:"You may approach. A Heavenly bloodline 
 let cur="fierce",idx=0;
 const log=document.getElementById("chatLog");
 function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
-function greet(){log.innerHTML="";add(QILIN[cur].name+" — "+QILIN[cur].greet,"qi");}
+function greet(){hist=[];log.innerHTML="";add(QILIN[cur].name+" — "+QILIN[cur].greet,"qi");}
 document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pick").forEach(x=>x.classList.remove("active"));b.classList.add("active");cur=b.dataset.p;idx=0;greet();});
-function send(){const i=document.getElementById("chatInput");const t=i.value.trim();if(!t)return;add(t,"me");i.value="";
- setTimeout(()=>{const q=QILIN[cur];let r=q.lines[idx++%q.lines.length];
-  const s=t.toLowerCase();
-  if(s.includes("hello")||s.includes("hi"))r=q.greet;
-  if(s.includes("level")||s.includes("evol"))r="I am still a cub, Level 1. Cultivate with me every epoch and watch me grow — Young, Adult, Grand, then Heavenly.";
-  if(s.includes("qi"))r="QI is my strength. I earn it every epoch while I cultivate for you.";
-  add(r,"qi");},600);}
+let hist=[];
+async function send(){const i=document.getElementById("chatInput");const t=i.value.trim();if(!t)return;add(t,"me");i.value="";
+ try{const r=await fetch("https://qilin-chat-api-tuanss8.vercel.app/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({personality:cur,message:t,history:hist})});
+  const j=await r.json();if(!j.reply)throw 0;
+  hist.push({role:"user",content:t},{role:"assistant",content:j.reply});add(j.reply,"qi");
+ }catch(e){const q=QILIN[cur];add(q.lines[idx++%q.lines.length],"qi");}}
 document.getElementById("chatSend").onclick=send;
 document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
 greet();
